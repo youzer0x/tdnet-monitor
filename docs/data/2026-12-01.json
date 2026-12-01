@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
-  "company_count": 324,
-  "total_count": 354,
+  "company_count": 333,
+  "total_count": 363,
   "items": [
     {
       "code": "8306",
@@ -540,6 +540,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589627.pdf"
     },
     {
+      "code": "5233",
+      "company_name": "太平洋セメ",
+      "market_cap": 4237.1,
+      "time": "17:01",
+      "title": "連結子会社（孫会社）の異動（株式譲渡）等に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261130588840.pdf"
+    },
+    {
       "code": "1961",
       "company_name": "三機工",
       "market_cap": 4064.1,
@@ -956,12 +964,28 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589363.pdf"
     },
     {
+      "code": "6941",
+      "company_name": "山一電機",
+      "market_cap": 1410.7,
+      "time": "18:00",
+      "title": "主要株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590244.pdf"
+    },
+    {
       "code": "1952",
       "company_name": "新日空調",
       "market_cap": 1396.8,
       "time": "13:00",
       "title": "自己株式の取得状況に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261126586842.pdf"
+    },
+    {
+      "code": "3762",
+      "company_name": "テクマト",
+      "market_cap": 1273.0,
+      "time": "18:00",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590234.pdf"
     },
     {
       "code": "7839",
@@ -1636,6 +1660,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589752.pdf"
     },
     {
+      "code": "8093",
+      "company_name": "極東貿易",
+      "market_cap": 206.1,
+      "time": "17:30",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589914.pdf"
+    },
+    {
       "code": "5933",
       "company_name": "アルインコ",
       "market_cap": 205.8,
@@ -1698,6 +1730,14 @@
       "time": "17:00",
       "title": "2027年９月期11月度の売上高前年比に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590155.pdf"
+    },
+    {
+      "code": "428A",
+      "company_name": "サイプレスＨＤ",
+      "market_cap": 177.8,
+      "time": "17:30",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590217.pdf"
     },
     {
       "code": "3901",
@@ -2164,6 +2204,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589610.pdf"
     },
     {
+      "code": "4571",
+      "company_name": "Ｇ－ＮＡＮＯ",
+      "market_cap": 66.5,
+      "time": "17:20",
+      "title": "第22回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590212.pdf"
+    },
+    {
       "code": "4060",
       "company_name": "Ｇ－ｒａｋｕｍｏ",
       "market_cap": 64.4,
@@ -2322,6 +2370,14 @@
       "time": "14:00",
       "title": "自己株式の取得状況に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589657.pdf"
+    },
+    {
+      "code": "3691",
+      "company_name": "Ｇ－デジタルプラス",
+      "market_cap": 50.2,
+      "time": "18:00",
+      "title": "（訂正・数値データ訂正）「2026年９月期 決算短信〔ＩＦＲＳ〕(連結)」及び「2026年９月期 決算説明資料」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590231.pdf"
     },
     {
       "code": "3169",
@@ -2628,6 +2684,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201589704.pdf"
     },
     {
+      "code": "3133",
+      "company_name": "Ｇ－海帆",
+      "market_cap": 20.2,
+      "time": "17:15",
+      "title": "（開示事項の訂正）「調達資金の資金使途及び支出時期の変更に関するお知らせ」の一部訂正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590201.pdf"
+    },
+    {
       "code": "3557",
       "company_name": "Ｇ－Ｕ＆Ｃ",
       "market_cap": 19.9,
@@ -2780,6 +2844,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590187.pdf"
     },
     {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 11.3,
+      "time": "18:07",
+      "title": "第17回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261201/140120261201590246.pdf"
+    },
+    {
       "code": "3667",
       "company_name": "ｅｎｉｓｈ",
       "market_cap": 9.5,
@@ -2837,7 +2909,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
