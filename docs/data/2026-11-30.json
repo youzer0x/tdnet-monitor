@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
-  "company_count": 174,
-  "total_count": 217,
+  "company_count": 190,
+  "total_count": 241,
   "items": [
     {
       "code": "4502",
@@ -58,6 +58,14 @@
       "time": "15:30",
       "title": "ＮＳユナイテッド海運株式会社株式（証券コード：9110）に対する公開買付けの開始に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588545.pdf"
+    },
+    {
+      "code": "4004",
+      "company_name": "レゾナックＨＤ",
+      "market_cap": 26024.4,
+      "time": "18:30",
+      "title": "主要株主である筆頭株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589115.pdf"
     },
     {
       "code": "2503",
@@ -164,6 +172,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261128588176.pdf"
     },
     {
+      "code": "2810",
+      "company_name": "ハウス食Ｇ",
+      "market_cap": 4384.6,
+      "time": "19:15",
+      "title": "連結子会社（株式会社壱番屋）に対する公開買付けに係る契約締結及び連結子会社の異動（予定）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589031.pdf"
+    },
+    {
       "code": "6268",
       "company_name": "ナブテスコ",
       "market_cap": 4083.5,
@@ -194,6 +210,14 @@
       "time": "16:00",
       "title": "監査役の辞任に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588869.pdf"
+    },
+    {
+      "code": "9065",
+      "company_name": "山九",
+      "market_cap": 3938.9,
+      "time": "17:15",
+      "title": "売出価格等の決定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261126587151.pdf"
     },
     {
       "code": "7380",
@@ -356,6 +380,30 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589017.pdf"
     },
     {
+      "code": "7630",
+      "company_name": "壱番屋",
+      "market_cap": 1925.1,
+      "time": "19:15",
+      "title": "KJ011株式会社による当社株券に対する公開買付けの開始予定に関する賛同の意見表明及び応募推奨のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589177.pdf"
+    },
+    {
+      "code": "7630",
+      "company_name": "壱番屋",
+      "market_cap": 1925.1,
+      "time": "19:15",
+      "title": "2027年２月期の期末配当予想の修正（無配）及び株主優待制度の廃止に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589178.pdf"
+    },
+    {
+      "code": "7630",
+      "company_name": "壱番屋",
+      "market_cap": 1925.1,
+      "time": "19:15",
+      "title": "KJ011株式会社による株式会社壱番屋（証券コード：7630）に対する 公開買付けの開始予定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589179.pdf"
+    },
+    {
       "code": "4045",
       "company_name": "東亜合",
       "market_cap": 1881.2,
@@ -378,6 +426,14 @@
       "time": "15:30",
       "title": "英国子会社の組織再編（会社新設・事業移転・株式現物出資等）に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588269.pdf"
+    },
+    {
+      "code": "7734",
+      "company_name": "理計器",
+      "market_cap": 1495.7,
+      "time": "17:45",
+      "title": "組織変更および人事異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589032.pdf"
     },
     {
       "code": "8255",
@@ -418,6 +474,30 @@
       "time": "15:30",
       "title": "2027年6月期 11月度月次営業速報",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261127587296.pdf"
+    },
+    {
+      "code": "7513",
+      "company_name": "コジマ",
+      "market_cap": 1051.5,
+      "time": "18:30",
+      "title": "譲渡制限付株式報酬としての自己株式の処分の払込完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588334.pdf"
+    },
+    {
+      "code": "7513",
+      "company_name": "コジマ",
+      "market_cap": 1051.5,
+      "time": "18:30",
+      "title": "執行役員及び従業員に対する株式報酬型ストック・オプションの発行内容の確定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588337.pdf"
+    },
+    {
+      "code": "6196",
+      "company_name": "ストライクＧ",
+      "market_cap": 1041.0,
+      "time": "17:30",
+      "title": "個別業績の前期実績値との差異に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588949.pdf"
     },
     {
       "code": "5122",
@@ -530,6 +610,14 @@
       "time": "15:30",
       "title": "主要株主の異動に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588774.pdf"
+    },
+    {
+      "code": "4714",
+      "company_name": "リソー教育Ｇ",
+      "market_cap": 498.0,
+      "time": "18:00",
+      "title": "臨時株主総会招集のための基準日設定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588927.pdf"
     },
     {
       "code": "8708",
@@ -706,6 +794,22 @@
       "time": "15:30",
       "title": "胃酸分泌抑制剤tegoprazanのベトナムにおける販売承認に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261127588001.pdf"
+    },
+    {
+      "code": "146A",
+      "company_name": "コロンビア・ワークス",
+      "market_cap": 217.1,
+      "time": "18:00",
+      "title": "業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588682.pdf"
+    },
+    {
+      "code": "146A",
+      "company_name": "コロンビア・ワークス",
+      "market_cap": 217.1,
+      "time": "18:00",
+      "title": "販売用不動産の売却契約締結に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588251.pdf"
     },
     {
       "code": "3678",
@@ -1300,6 +1404,30 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588811.pdf"
     },
     {
+      "code": "6898",
+      "company_name": "トミタ電機",
+      "market_cap": 51.5,
+      "time": "19:00",
+      "title": "株主による臨時株主総会の招集請求に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589088.pdf"
+    },
+    {
+      "code": "7091",
+      "company_name": "Ｇ－ＬＰＦ",
+      "market_cap": 51.1,
+      "time": "18:00",
+      "title": "（開示事項の経過）連結子会社における会社分割（吸収分割）による事業の承継に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589074.pdf"
+    },
+    {
+      "code": "7091",
+      "company_name": "Ｇ－ＬＰＦ",
+      "market_cap": 51.1,
+      "time": "18:00",
+      "title": "資金の借入れに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589108.pdf"
+    },
+    {
       "code": "4177",
       "company_name": "Ｇ－ｉ－ｐｌｕｇ",
       "market_cap": 50.9,
@@ -1452,12 +1580,36 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588371.pdf"
     },
     {
+      "code": "6635",
+      "company_name": "大日光",
+      "market_cap": 37.9,
+      "time": "17:30",
+      "title": "特定子会社の異動を伴う株式譲渡に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261128588167.pdf"
+    },
+    {
       "code": "5129",
       "company_name": "Ｇ－ＦＩＸＥＲ",
       "market_cap": 36.3,
       "time": "17:00",
       "title": "支配株主等に関する事項について",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588509.pdf"
+    },
+    {
+      "code": "5129",
+      "company_name": "Ｇ－ＦＩＸＥＲ",
+      "market_cap": 36.3,
+      "time": "17:30",
+      "title": "事業計画及び成長可能性に関する説明資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588242.pdf"
+    },
+    {
+      "code": "8105",
+      "company_name": "ＢｉｔｃｏｉｎＪＰＮ",
+      "market_cap": 35.4,
+      "time": "17:30",
+      "title": "第1回無担保転換社債型新株予約権付社債の繰上償還請求の受領に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589044.pdf"
     },
     {
       "code": "3933",
@@ -1540,6 +1692,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588863.pdf"
     },
     {
+      "code": "4387",
+      "company_name": "Ｇ－ＺＵＵ",
+      "market_cap": 24.6,
+      "time": "17:30",
+      "title": "当社連結子会社によるファンド（特定子会社）の設立に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588892.pdf"
+    },
+    {
       "code": "7719",
       "company_name": "東京衡機",
       "market_cap": 22.2,
@@ -1554,6 +1714,30 @@
       "time": "15:00",
       "title": "株式会社オーケーウェブとの資本業務提携の解消に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588550.pdf"
+    },
+    {
+      "code": "8783",
+      "company_name": "ａｂｃ",
+      "market_cap": 19.7,
+      "time": "18:00",
+      "title": "代表取締役の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589116.pdf"
+    },
+    {
+      "code": "8783",
+      "company_name": "ａｂｃ",
+      "market_cap": 19.7,
+      "time": "18:00",
+      "title": "公益財団法人財務会計基準機構への加入状況及び加入に関する考え方等に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130589117.pdf"
+    },
+    {
+      "code": "4444",
+      "company_name": "Ｇ－インフォネットＧ",
+      "market_cap": 19.6,
+      "time": "18:50",
+      "title": "当社子会社が運用するinfoCMSへの不正アクセスに関するお知らせ（第3報）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588907.pdf"
     },
     {
       "code": "2164",
@@ -1700,6 +1884,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261130588802.pdf"
     },
     {
+      "code": "7578",
+      "company_name": "ニチリョク",
+      "market_cap": 9.0,
+      "time": "17:30",
+      "title": "企業価値向上・ガバナンス改革委員会の検証結果に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261130/140120261127587606.pdf"
+    },
+    {
       "code": "9444",
       "company_name": "トーシンＨＤ",
       "market_cap": 8.3,
@@ -1741,7 +1933,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
