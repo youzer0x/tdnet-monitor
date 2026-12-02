@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "company_count": 126,
-  "total_count": 129,
+  "total_count": 130,
   "items": [
     {
       "code": "6098",
@@ -194,6 +194,14 @@
       "time": "16:00",
       "title": "2031年満期ユーロ円建転換社債型新株予約権付社債の発行に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261202/140120261201590169.pdf"
+    },
+    {
+      "code": "6754",
+      "company_name": "アンリツ",
+      "market_cap": 3182.7,
+      "time": "23:10",
+      "title": "2031年満期ユーロ円建転換社債型新株予約権付社債の発行条件等の決定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261202/140120261202590879.pdf"
     },
     {
       "code": "4588",
