@@ -1,7 +1,7 @@
 {
   "source": "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx",
-  "fetched_at": "2026-11-05",
-  "count": 553,
+  "fetched_at": "2026-12-03",
+  "count": 554,
   "codes": [
     "1305",
     "1306",
@@ -348,7 +348,6 @@
     "2847",
     "2848",
     "2849",
-    "2851",
     "2852",
     "2853",
     "2854",
@@ -526,6 +525,8 @@
     "650A",
     "651A",
     "659A",
+    "665A",
+    "671A",
     "8301",
     "8421",
     "8951",
