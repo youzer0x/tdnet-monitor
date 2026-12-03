@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
-  "company_count": 125,
-  "total_count": 133,
+  "company_count": 130,
+  "total_count": 139,
   "items": [
     {
       "code": "7203",
@@ -700,6 +700,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591303.pdf"
     },
     {
+      "code": "5136",
+      "company_name": "Ｇ－ｔｒｉｐｌａ",
+      "market_cap": 151.5,
+      "time": "17:30",
+      "title": "連結子会社が運営するチャネルマネージャーへの不正アクセスの発生及び個人情報漏えいに関するお詫びとお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591509.pdf"
+    },
+    {
       "code": "6678",
       "company_name": "テクノメディカ",
       "market_cap": 145.1,
@@ -754,6 +762,14 @@
       "time": "15:30",
       "title": "2026年11月度　月次売上高等前年同月比についてのお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261202590977.pdf"
+    },
+    {
+      "code": "4813",
+      "company_name": "ＡＣＣＥＳＳ",
+      "market_cap": 108.2,
+      "time": "17:30",
+      "title": "主要株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591497.pdf"
     },
     {
       "code": "194A",
@@ -842,6 +858,30 @@
       "time": "15:31",
       "title": "2027年3月期　11月度店舗数についてのお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591310.pdf"
+    },
+    {
+      "code": "4564",
+      "company_name": "Ｇ－ＯＴＳ",
+      "market_cap": 61.2,
+      "time": "17:30",
+      "title": "第三者割当による第38回新株予約権（行使価額修正条項付）の月間行使状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591513.pdf"
+    },
+    {
+      "code": "559A",
+      "company_name": "梅乃宿酒造",
+      "market_cap": 59.9,
+      "time": "17:15",
+      "title": "売出価格等の決定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591502.pdf"
+    },
+    {
+      "code": "559A",
+      "company_name": "梅乃宿酒造",
+      "market_cap": 59.9,
+      "time": "17:15",
+      "title": "（開示事項の経過）自己株式取得に係る事項の決定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591504.pdf"
     },
     {
       "code": "3280",
@@ -1020,6 +1060,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591445.pdf"
     },
     {
+      "code": "8798",
+      "company_name": "アドバンスクリエイト",
+      "market_cap": 20.4,
+      "time": "18:10",
+      "title": "（変更）定款一部変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261203/140120261203591444.pdf"
+    },
+    {
       "code": "3719",
       "company_name": "ＡＩストーム",
       "market_cap": 18.6,
@@ -1069,7 +1117,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
