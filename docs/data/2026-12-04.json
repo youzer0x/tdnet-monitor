@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
-  "company_count": 128,
-  "total_count": 169,
+  "company_count": 136,
+  "total_count": 183,
   "items": [
     {
       "code": "285A",
@@ -468,6 +468,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261203591078.pdf"
     },
     {
+      "code": "6463",
+      "company_name": "ＴＰＲ",
+      "market_cap": 903.3,
+      "time": "18:30",
+      "title": "連結子会社(特定子会社)の異動(株式譲渡)及び特別損失の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592073.pdf"
+    },
+    {
+      "code": "6463",
+      "company_name": "ＴＰＲ",
+      "market_cap": 903.3,
+      "time": "18:30",
+      "title": "業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592063.pdf"
+    },
+    {
       "code": "2353",
       "company_name": "日駐",
       "market_cap": 816.6,
@@ -658,6 +674,14 @@
       "time": "13:00",
       "title": "2026年11月度　月次営業速報に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591801.pdf"
+    },
+    {
+      "code": "5038",
+      "company_name": "Ｇ－ｅＷｅＬＬ",
+      "market_cap": 296.9,
+      "time": "17:30",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261203591566.pdf"
     },
     {
       "code": "7679",
@@ -860,6 +884,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591994.pdf"
     },
     {
+      "code": "3662",
+      "company_name": "エイチームＨＤ",
+      "market_cap": 157.3,
+      "time": "17:30",
+      "title": "2027年7月期 第1四半期 決算説明資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592135.pdf"
+    },
+    {
+      "code": "3662",
+      "company_name": "エイチームＨＤ",
+      "market_cap": 157.3,
+      "time": "17:30",
+      "title": "2027年7月期 第1四半期データブック",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592182.pdf"
+    },
+    {
       "code": "7133",
       "company_name": "Ｇ－ヒュウガプライマ",
       "market_cap": 149.1,
@@ -882,6 +922,22 @@
       "time": "15:30",
       "title": "第三者割当による新株式、第26回新株予約権および第27回新株予約権の発行に係る払込の完了ならびに主要株主の異動に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591747.pdf"
+    },
+    {
+      "code": "402A",
+      "company_name": "Ｇ－アクセルスペース",
+      "market_cap": 133.4,
+      "time": "18:30",
+      "title": "（開示事項の経過）AxelGlobe事業の小型衛星「GRUS-3」の不具合に関する調査結果及び「GRUS-3不具合検証アドバイザリーボード」の提言に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591987.pdf"
+    },
+    {
+      "code": "402A",
+      "company_name": "Ｇ－アクセルスペース",
+      "market_cap": 133.4,
+      "time": "18:30",
+      "title": "小型衛星「GRUS-3」の不具合の調査結果及び「GRUS-3不具合検証アドバイザリーボード」の提言に関する補足説明資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591989.pdf"
     },
     {
       "code": "9799",
@@ -932,6 +988,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261201589694.pdf"
     },
     {
+      "code": "341A",
+      "company_name": "Ｇ－トヨコー",
+      "market_cap": 102.0,
+      "time": "17:30",
+      "title": "外部調査委員会への移行に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591661.pdf"
+    },
+    {
       "code": "5915",
       "company_name": "駒井ハルテック",
       "market_cap": 96.4,
@@ -962,6 +1026,14 @@
       "time": "16:00",
       "title": "自己株式の取得状況に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261203591624.pdf"
+    },
+    {
+      "code": "4442",
+      "company_name": "Ｇ－バルテスＨＤ",
+      "market_cap": 79.2,
+      "time": "17:15",
+      "title": "株式会社Lifebookの株式取得（子会社化）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592116.pdf"
     },
     {
       "code": "5033",
@@ -1108,6 +1180,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261110571865.pdf"
     },
     {
+      "code": "2138",
+      "company_name": "クルーズ",
+      "market_cap": 46.9,
+      "time": "19:33",
+      "title": "不正アクセスによる個人情報漏洩に関するお詫びとお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592040.pdf"
+    },
+    {
       "code": "3317",
       "company_name": "フライングＧ",
       "market_cap": 43.3,
@@ -1186,6 +1266,22 @@
       "time": "16:00",
       "title": "第三者割当（金銭出資及び現物出資（デット・エクイティ・スワップ））による新株式及び第８回新株予約権（行使価額修正条項付）の発行に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261203591637.pdf"
+    },
+    {
+      "code": "7215",
+      "company_name": "ファルテック",
+      "market_cap": 32.9,
+      "time": "18:30",
+      "title": "2027年３月期通期連結業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261203591195.pdf"
+    },
+    {
+      "code": "7215",
+      "company_name": "ファルテック",
+      "market_cap": 32.9,
+      "time": "18:30",
+      "title": "連結子会社（特定子会社）の異動（株式譲渡）並びに 連結決算及び個別決算における特別損失の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261123584571.pdf"
     },
     {
       "code": "6614",
@@ -1308,6 +1404,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204591973.pdf"
     },
     {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 10.8,
+      "time": "17:45",
+      "title": "役員の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592225.pdf"
+    },
+    {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 10.8,
+      "time": "17:45",
+      "title": "第17回新株予約権（行使価額修正条項付）の大量行使に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261204/140120261204592226.pdf"
+    },
+    {
       "code": "3111",
       "company_name": "オーミケンシ",
       "market_cap": 10.6,
@@ -1357,7 +1469,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
