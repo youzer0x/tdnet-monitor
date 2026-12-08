@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
-  "company_count": 114,
-  "total_count": 132,
+  "company_count": 119,
+  "total_count": 139,
   "items": [
     {
       "code": "6981",
@@ -148,6 +148,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592340.pdf"
     },
     {
+      "code": "1950",
+      "company_name": "日本電設",
+      "market_cap": 2281.2,
+      "time": "18:00",
+      "title": "株式分割、株式分割に伴う定款の一部変更、 配当予想の修正及び株主優待制度の新設に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261201590019.pdf"
+    },
+    {
+      "code": "1950",
+      "company_name": "日本電設",
+      "market_cap": 2281.2,
+      "time": "18:00",
+      "title": "完全子会社の吸収合併（簡易合併・略式合併）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261201590001.pdf"
+    },
+    {
       "code": "1762",
       "company_name": "高松Ｇ",
       "market_cap": 1446.7,
@@ -204,6 +220,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592447.pdf"
     },
     {
+      "code": "7504",
+      "company_name": "高速",
+      "market_cap": 1177.5,
+      "time": "17:45",
+      "title": "（開示事項の経過）投資有価証券売却益（特別利益）の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261206592306.pdf"
+    },
+    {
       "code": "3001",
       "company_name": "片倉",
       "market_cap": 1138.6,
@@ -242,6 +266,14 @@
       "time": "15:30",
       "title": "株式の売出しに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592508.pdf"
+    },
+    {
+      "code": "2612",
+      "company_name": "かどや製油",
+      "market_cap": 897.5,
+      "time": "19:30",
+      "title": "（変更）「株式会社ITG-Gホールディングスによる当社株式に対する 公開買付けに関する賛同の意見表明及び応募推奨のお知らせ」の一部変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592832.pdf"
     },
     {
       "code": "4212",
@@ -828,12 +860,36 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592618.pdf"
     },
     {
+      "code": "3848",
+      "company_name": "データアプリ",
+      "market_cap": 54.0,
+      "time": "17:45",
+      "title": "投資有価証券売却益（特別利益）の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261204592148.pdf"
+    },
+    {
+      "code": "3848",
+      "company_name": "データアプリ",
+      "market_cap": 54.0,
+      "time": "17:45",
+      "title": "業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261204592077.pdf"
+    },
+    {
       "code": "9876",
       "company_name": "コックス",
       "market_cap": 53.9,
       "time": "15:30",
       "title": "2027年２月期 11月度 月次売上高前年比速報のお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592401.pdf"
+    },
+    {
+      "code": "3839",
+      "company_name": "ＯＤＫ",
+      "market_cap": 51.9,
+      "time": "19:30",
+      "title": "当社が提供するシステムへの不正アクセス及びお客様情報の漏えいの可能性に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261207/140120261207592730.pdf"
     },
     {
       "code": "7127",
@@ -1061,7 +1117,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
