@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
-  "company_count": 78,
-  "total_count": 100,
+  "company_count": 82,
+  "total_count": 106,
   "items": [
     {
       "code": "8031",
@@ -316,6 +316,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261208593398.pdf"
     },
     {
+      "code": "3983",
+      "company_name": "オロ",
+      "market_cap": 265.5,
+      "time": "18:15",
+      "title": "当社サービス「applog」への不正アクセスによる情報漏えいに関するお詫びとお知らせ（第2報）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209594077.pdf"
+    },
+    {
       "code": "6584",
       "company_name": "三桜工",
       "market_cap": 234.5,
@@ -386,6 +394,14 @@
       "time": "15:30",
       "title": "(訂正)「自己株式の取得状況に関するお知らせ」の一部訂正について",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209593813.pdf"
+    },
+    {
+      "code": "3777",
+      "company_name": "Ｇ－環境フレンドリー",
+      "market_cap": 137.4,
+      "time": "18:30",
+      "title": "連結子会社における固定資産（苫小牧AIデータセンター第１期の非常用発電設備）の取得に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209594100.pdf"
     },
     {
       "code": "4563",
@@ -596,6 +612,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261208593503.pdf"
     },
     {
+      "code": "7804",
+      "company_name": "ビーアンドピー",
+      "market_cap": 50.8,
+      "time": "17:30",
+      "title": "2026年10月期 決算説明資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261208593506.pdf"
+    },
+    {
+      "code": "7804",
+      "company_name": "ビーアンドピー",
+      "market_cap": 50.8,
+      "time": "17:30",
+      "title": "中期経営計画 BLUE PRINT 2029",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209593756.pdf"
+    },
+    {
       "code": "7039",
       "company_name": "Ｇ－ブリッジグループ",
       "market_cap": 46.5,
@@ -618,6 +650,14 @@
       "time": "10:00",
       "title": "自己株式立会外買付取引（ToSTNeT-3）による自己株式の取得結果及び自己株式 取得終了並びに主要株主及び主要株主である筆頭株主の異動に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261207592865.pdf"
+    },
+    {
+      "code": "6335",
+      "company_name": "東京機",
+      "market_cap": 36.7,
+      "time": "17:30",
+      "title": "訴訟の判決に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209594032.pdf"
     },
     {
       "code": "211A",
@@ -780,6 +820,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209593965.pdf"
     },
     {
+      "code": "4059",
+      "company_name": "まぐまぐ",
+      "market_cap": 7.5,
+      "time": "17:30",
+      "title": "当社サービスへの不正アクセスの発生及び対応に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261209/140120261209593926.pdf"
+    },
+    {
       "code": "673A",
       "company_name": "Ｇ－ＮＯＴＡ",
       "market_cap": 0,
@@ -805,7 +853,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
