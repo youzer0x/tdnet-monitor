@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
-  "company_count": 131,
-  "total_count": 190,
+  "company_count": 133,
+  "total_count": 193,
   "items": [
     {
       "code": "7267",
@@ -1140,6 +1140,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594508.pdf"
     },
     {
+      "code": "4440",
+      "company_name": "ヴィッツ",
+      "market_cap": 61.6,
+      "time": "17:30",
+      "title": "（訂正）「代表取締役の異動に関するお知らせ」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594744.pdf"
+    },
+    {
       "code": "6180",
       "company_name": "Ｇ－ＧＭＯメディア",
       "market_cap": 60.1,
@@ -1476,6 +1484,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594469.pdf"
     },
     {
+      "code": "3647",
+      "company_name": "アスリナ",
+      "market_cap": 18.4,
+      "time": "17:10",
+      "title": "(開示事項の変更)販売用不動産の取得に係る譲渡契約の解除及び解約違約金の受領による特別利益の発生並びに新たな販売用不動産の取得のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594751.pdf"
+    },
+    {
       "code": "2479",
       "company_name": "ジェイテック",
       "market_cap": 17.5,
@@ -1516,6 +1532,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594409.pdf"
     },
     {
+      "code": "6276",
+      "company_name": "シリウスＶ",
+      "market_cap": 12.4,
+      "time": "17:05",
+      "title": "投資有価証券の売却（結果）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594695.pdf"
+    },
+    {
       "code": "3639",
       "company_name": "ボルテージ",
       "market_cap": 12.3,
@@ -1525,7 +1549,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
