@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
-  "company_count": 176,
-  "total_count": 267,
+  "company_count": 183,
+  "total_count": 276,
   "items": [
     {
       "code": "4502",
@@ -162,6 +162,14 @@
       "time": "12:30",
       "title": "子会社の解散及び清算に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261210594850.pdf"
+    },
+    {
+      "code": "7994",
+      "company_name": "オカムラ",
+      "market_cap": 2060.2,
+      "time": "18:00",
+      "title": "連結子会社との吸収合併（簡易合併・略式合併）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595309.pdf"
     },
     {
       "code": "446A",
@@ -972,6 +980,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261210594742.pdf"
     },
     {
+      "code": "9633",
+      "company_name": "テアトル",
+      "market_cap": 122.0,
+      "time": "17:30",
+      "title": "当社が利用する外部サーバーへの不正アクセスおよび個人情報漏えいの可能性に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595595.pdf"
+    },
+    {
       "code": "7097",
       "company_name": "Ｇ－さくらさく",
       "market_cap": 121.6,
@@ -1210,6 +1226,14 @@
       "time": "15:30",
       "title": "2027年1月期　第３四半期決算短信〔日本基準〕（連結）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261201589859.pdf"
+    },
+    {
+      "code": "8945",
+      "company_name": "サンネクスタグループ",
+      "market_cap": 95.2,
+      "time": "17:45",
+      "title": "当社連結子会社のサービスに対する不正アクセスの検知に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595609.pdf"
     },
     {
       "code": "4446",
@@ -1532,6 +1556,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595003.pdf"
     },
     {
+      "code": "6085",
+      "company_name": "Ｇ－アーキテクツＳＪ",
+      "market_cap": 50.8,
+      "time": "17:35",
+      "title": "第三者割当による第６回新株予約権（行使価額修正条項付）の発行、新株予約権の割当契約の締結並びに第５回新株予約権の取得及び消却に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595606.pdf"
+    },
+    {
       "code": "7126",
       "company_name": "グローバルスタイル",
       "market_cap": 50.3,
@@ -1610,6 +1642,14 @@
       "time": "15:30",
       "title": "取締役候補者の選任に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595455.pdf"
+    },
+    {
+      "code": "9236",
+      "company_name": "Ｇ－ジャパンＭ＆Ａ",
+      "market_cap": 49.4,
+      "time": "18:30",
+      "title": "繰延税金資産の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595646.pdf"
     },
     {
       "code": "6898",
@@ -1762,6 +1802,14 @@
       "time": "15:31",
       "title": "特定子会社設立に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595249.pdf"
+    },
+    {
+      "code": "5257",
+      "company_name": "ノバシステム",
+      "market_cap": 34.0,
+      "time": "17:30",
+      "title": "投資有価証券の売却に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595585.pdf"
     },
     {
       "code": "3358",
@@ -2020,6 +2068,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595362.pdf"
     },
     {
+      "code": "3803",
+      "company_name": "Ｇ－イメージ情",
+      "market_cap": 17.8,
+      "time": "17:45",
+      "title": "東京証券取引所スタンダード市場への市場区分変更申請並びに当社株式の監理銘柄(確認中)指定解除及び監理銘柄(審査中)指定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595601.pdf"
+    },
+    {
       "code": "7615",
       "company_name": "京都きもの友禅ＨＤ",
       "market_cap": 16.6,
@@ -2068,6 +2124,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595230.pdf"
     },
     {
+      "code": "5616",
+      "company_name": "Ｇ－雨風太陽",
+      "market_cap": 14.1,
+      "time": "19:25",
+      "title": "不正アクセスによる個人情報の漏えいに関するお詫びとお知らせ（第２報）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595614.pdf"
+    },
+    {
       "code": "4378",
       "company_name": "Ｇ－ＣＩＮＣ",
       "market_cap": 12.1,
@@ -2108,6 +2172,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261210594773.pdf"
     },
     {
+      "code": "4059",
+      "company_name": "まぐまぐ",
+      "market_cap": 7.9,
+      "time": "17:40",
+      "title": "当社サービスへの不正アクセスの発生及び対応に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261211/140120261211595597.pdf"
+    },
+    {
       "code": "1773",
       "company_name": "ＹＴＬ",
       "market_cap": 0,
@@ -2141,7 +2213,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
