@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
-  "company_count": 133,
-  "total_count": 193,
+  "company_count": 137,
+  "total_count": 198,
   "items": [
     {
       "code": "7267",
@@ -396,6 +396,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594618.pdf"
     },
     {
+      "code": "2612",
+      "company_name": "かどや製油",
+      "market_cap": 887.8,
+      "time": "22:00",
+      "title": "（株）ITG-Gホールディングスによる公開買付届出書の訂正に伴う「かどや製油（株）の普通株式に対する公開買付けの開始に関するお知らせ」の変更について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594874.pdf"
+    },
+    {
+      "code": "2612",
+      "company_name": "かどや製油",
+      "market_cap": 887.8,
+      "time": "22:00",
+      "title": "（変更）「株式会社ITG-Gホールディングスによる当社株式に対する 公開買付けに関する賛同の意見表明及び応募推奨のお知らせ」の一部変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594875.pdf"
+    },
+    {
       "code": "9632",
       "company_name": "スバル興",
       "market_cap": 767.8,
@@ -500,6 +516,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594416.pdf"
     },
     {
+      "code": "212A",
+      "company_name": "フィットイージー",
+      "market_cap": 488.8,
+      "time": "19:30",
+      "title": "不正アクセスによる個人情報漏えいのおそれに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594835.pdf"
+    },
+    {
       "code": "5976",
       "company_name": "ネツレン",
       "market_cap": 441.1,
@@ -570,6 +594,14 @@
       "time": "12:00",
       "title": "2027年７月期 第１四半期決算説明資料",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261207592572.pdf"
+    },
+    {
+      "code": "9769",
+      "company_name": "学究社",
+      "market_cap": 260.1,
+      "time": "19:00",
+      "title": "当社連結子会社における不正アクセスによる個人情報漏えいに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594821.pdf"
     },
     {
       "code": "7823",
@@ -1002,6 +1034,14 @@
       "time": "15:30",
       "title": "財務上の特約が付されたコミットメントライン契約に基づく借入の実施について",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594528.pdf"
+    },
+    {
+      "code": "5132",
+      "company_name": "Ｇ－ｐｌｕｓｚｅｒｏ",
+      "market_cap": 92.3,
+      "time": "18:00",
+      "title": "2026年10月期通期決算に関するＱ＆Ａおよびオンライン説明会動画公開のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261210/140120261210594792.pdf"
     },
     {
       "code": "4596",
