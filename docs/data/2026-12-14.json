@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
-  "company_count": 141,
-  "total_count": 230,
+  "company_count": 147,
+  "total_count": 239,
   "items": [
     {
       "code": "6752",
@@ -228,6 +228,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214595834.pdf"
     },
     {
+      "code": "4919",
+      "company_name": "ミルボン",
+      "market_cap": 1198.6,
+      "time": "17:40",
+      "title": "自己株式の消却に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214595837.pdf"
+    },
+    {
       "code": "8219",
       "company_name": "青山商",
       "market_cap": 1090.5,
@@ -356,6 +364,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214595772.pdf"
     },
     {
+      "code": "6200",
+      "company_name": "インソース",
+      "market_cap": 494.5,
+      "time": "18:00",
+      "title": "中間配当の導入並びに配当予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596390.pdf"
+    },
+    {
+      "code": "6200",
+      "company_name": "インソース",
+      "market_cap": 494.5,
+      "time": "18:00",
+      "title": "株主優待制度の実施に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596392.pdf"
+    },
+    {
       "code": "147A",
       "company_name": "Ｇ－ソラコム",
       "market_cap": 463.4,
@@ -394,6 +418,14 @@
       "time": "17:00",
       "title": "子会社設立に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596291.pdf"
+    },
+    {
+      "code": "8070",
+      "company_name": "東京産",
+      "market_cap": 323.6,
+      "time": "17:45",
+      "title": "その他の関係会社の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596297.pdf"
     },
     {
       "code": "2305",
@@ -668,6 +700,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261211595134.pdf"
     },
     {
+      "code": "4013",
+      "company_name": "Ｇ－勤次郎",
+      "market_cap": 136.5,
+      "time": "17:10",
+      "title": "当社運営サービスへの不正アクセスおよび一部サービスの停止に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596159.pdf"
+    },
+    {
       "code": "1873",
       "company_name": "日本ハウスＨＤ",
       "market_cap": 135.4,
@@ -884,6 +924,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214595784.pdf"
     },
     {
+      "code": "7841",
+      "company_name": "遠藤製作",
+      "market_cap": 90.5,
+      "time": "18:00",
+      "title": "連結子会社からの配当金受領に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214595741.pdf"
+    },
+    {
       "code": "6239",
       "company_name": "ナガオカ",
       "market_cap": 87.2,
@@ -1018,6 +1066,14 @@
       "time": "15:31",
       "title": "株主優待の拡充に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596006.pdf"
+    },
+    {
+      "code": "3991",
+      "company_name": "Ｇ－ウォンテッドリー",
+      "market_cap": 78.0,
+      "time": "17:55",
+      "title": "当社サービスへの不正アクセスに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596403.pdf"
     },
     {
       "code": "2488",
@@ -1330,6 +1386,22 @@
       "time": "16:00",
       "title": "東京証券取引所スタンダード市場への市場区分変更承認及びプライム市場上場維持基準への適合に向けた計画の取り下げに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261214596163.pdf"
+    },
+    {
+      "code": "7793",
+      "company_name": "Ｇ－イメージマジック",
+      "market_cap": 42.5,
+      "time": "18:00",
+      "title": "通期個別業績予想の修正および連結決算への移行に伴う連結業績予想の公表に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261211595667.pdf"
+    },
+    {
+      "code": "7793",
+      "company_name": "Ｇ－イメージマジック",
+      "market_cap": 42.5,
+      "time": "18:00",
+      "title": "配当予想の修正（増配・記念配当）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261214/140120261211595671.pdf"
     },
     {
       "code": "3967",
@@ -1845,7 +1917,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
