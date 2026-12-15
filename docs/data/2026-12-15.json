@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
-  "company_count": 193,
-  "total_count": 311,
+  "company_count": 205,
+  "total_count": 335,
   "items": [
     {
       "code": "9432",
@@ -108,12 +108,28 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596504.pdf"
     },
     {
+      "code": "7912",
+      "company_name": "大日印",
+      "market_cap": 11105.8,
+      "time": "19:30",
+      "title": "連結子会社（株式会社インテリジェント ウェイブ）株式に対する公開買付けに係る契約締結及び特別利益の計上（見込み）について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261211595163.pdf"
+    },
+    {
       "code": "7911",
       "company_name": "ＴＯＰＰＡＮ　ＨＤ",
       "market_cap": 10710.4,
       "time": "16:00",
       "title": "artience株式会社による自己株式の公開買付けへの応募結果に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596796.pdf"
+    },
+    {
+      "code": "3626",
+      "company_name": "ＴＩＳＩ",
+      "market_cap": 9518.9,
+      "time": "19:30",
+      "title": "株式会社インテリジェント ウェイブの株式（証券コード：4847）に対する公開買付けの開始に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596522.pdf"
     },
     {
       "code": "5830",
@@ -178,6 +194,14 @@
       "time": "12:30",
       "title": "自己株式の取得結果および取得終了並びに自己株式の消却株式数",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596637.pdf"
+    },
+    {
+      "code": "6269",
+      "company_name": "三井海洋",
+      "market_cap": 5281.0,
+      "time": "18:00",
+      "title": "連結子会社における財務上の特約が付された無担保普通社債の発行について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596673.pdf"
     },
     {
       "code": "7649",
@@ -380,6 +404,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596807.pdf"
     },
     {
+      "code": "1766",
+      "company_name": "東建コーポ",
+      "market_cap": 1525.3,
+      "time": "18:00",
+      "title": "2027年４月期半期報告書の提出期限延長申請に関する承認のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596813.pdf"
+    },
+    {
       "code": "4746",
       "company_name": "東計電算",
       "market_cap": 1402.6,
@@ -410,6 +442,14 @@
       "time": "15:30",
       "title": "2027年１月期 第３四半期 決算説明資料",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596437.pdf"
+    },
+    {
+      "code": "278A",
+      "company_name": "Ｇ－テラドローン",
+      "market_cap": 1181.8,
+      "time": "19:30",
+      "title": "防衛事業の進捗に関する補足資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596438.pdf"
     },
     {
       "code": "3612",
@@ -706,6 +746,22 @@
       "time": "15:30",
       "title": "中期経営計画のローリングに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596724.pdf"
+    },
+    {
+      "code": "4847",
+      "company_name": "ＩＷＩ",
+      "market_cap": 453.2,
+      "time": "19:30",
+      "title": "2027年６月期配当予想の修正（無配）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597301.pdf"
+    },
+    {
+      "code": "4847",
+      "company_name": "ＩＷＩ",
+      "market_cap": 453.2,
+      "time": "19:30",
+      "title": "TISI株式会社による当社株式に対する公開買付けに関する賛同の意見表明及び応募推奨のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597367.pdf"
     },
     {
       "code": "3843",
@@ -1300,6 +1356,30 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596745.pdf"
     },
     {
+      "code": "7050",
+      "company_name": "Ｇ－フロンティアＩ",
+      "market_cap": 119.0,
+      "time": "18:00",
+      "title": "2027年４月期　第２四半期決算短信〔日本基準〕（連結）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596900.pdf"
+    },
+    {
+      "code": "7050",
+      "company_name": "Ｇ－フロンティアＩ",
+      "market_cap": 119.0,
+      "time": "18:00",
+      "title": "2027年4月期第２四半期決算説明補足資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596951.pdf"
+    },
+    {
+      "code": "7050",
+      "company_name": "Ｇ－フロンティアＩ",
+      "market_cap": 119.0,
+      "time": "18:00",
+      "title": "剰余金の配当（中間配当）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597041.pdf"
+    },
+    {
       "code": "5079",
       "company_name": "ノバック",
       "market_cap": 117.1,
@@ -1394,6 +1474,22 @@
       "time": "16:30",
       "title": "事業計画及び成長可能性に関する事項",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597106.pdf"
+    },
+    {
+      "code": "7095",
+      "company_name": "ＭａｃｂｅｅＰ",
+      "market_cap": 101.2,
+      "time": "18:00",
+      "title": "2027年4月期 第2四半期 決算説明会資料（書き起こし）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597302.pdf"
+    },
+    {
+      "code": "7095",
+      "company_name": "ＭａｃｂｅｅＰ",
+      "market_cap": 101.2,
+      "time": "18:00",
+      "title": "2027年4月期 第2四半期 決算説明会 質疑応答（要旨）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597304.pdf"
     },
     {
       "code": "4376",
@@ -1554,6 +1650,22 @@
       "time": "16:00",
       "title": "従業員に対する譲渡制限付株式としての新株式発行の払込完了に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261204591824.pdf"
+    },
+    {
+      "code": "415A",
+      "company_name": "Ｇ－ＧＭＯＴＥ－ＨＤ",
+      "market_cap": 80.3,
+      "time": "17:15",
+      "title": "投資有価証券売却益（特別利益）の計上見込みに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596107.pdf"
+    },
+    {
+      "code": "415A",
+      "company_name": "Ｇ－ＧＭＯＴＥ－ＨＤ",
+      "market_cap": 80.3,
+      "time": "17:15",
+      "title": "特別損失（減損損失）の計上見込みに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597258.pdf"
     },
     {
       "code": "4436",
@@ -1948,6 +2060,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261211595004.pdf"
     },
     {
+      "code": "4445",
+      "company_name": "Ｇ－リビンＴ",
+      "market_cap": 42.0,
+      "time": "18:30",
+      "title": "新領域「住生活リアル事業」参入記念株主優待実施に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597299.pdf"
+    },
+    {
       "code": "3896",
       "company_name": "阿波製紙",
       "market_cap": 41.0,
@@ -1962,6 +2082,14 @@
       "time": "15:30",
       "title": "当社システムへの不正なアクセスに関するご報告（第四報）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597023.pdf"
+    },
+    {
+      "code": "6545",
+      "company_name": "Ｇ－ＩＩＦ",
+      "market_cap": 39.6,
+      "time": "17:20",
+      "title": "2027年３月期 配当予想の修正（増配）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596844.pdf"
     },
     {
       "code": "3521",
@@ -2244,6 +2372,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596647.pdf"
     },
     {
+      "code": "246A",
+      "company_name": "Ｇ－アスア",
+      "market_cap": 26.1,
+      "time": "19:00",
+      "title": "（開示事項の経過）株式会社JCLの株式取得（完全子会社化）完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597293.pdf"
+    },
+    {
+      "code": "246A",
+      "company_name": "Ｇ－アスア",
+      "market_cap": 26.1,
+      "time": "19:00",
+      "title": "（開示事項の経過）子会社の設立完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597294.pdf"
+    },
+    {
       "code": "2997",
       "company_name": "Ｇ－ストレージ王",
       "market_cap": 25.2,
@@ -2332,6 +2476,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596382.pdf"
     },
     {
+      "code": "3647",
+      "company_name": "アスリナ",
+      "market_cap": 20.3,
+      "time": "17:30",
+      "title": "当社コーポレートサイトの一時停止に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597288.pdf"
+    },
+    {
       "code": "3306",
       "company_name": "ＳＥＩＭＡＨＤ",
       "market_cap": 18.7,
@@ -2370,6 +2522,22 @@
       "time": "16:00",
       "title": "2027年６月期　月次売上状況について（11月度）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215596589.pdf"
+    },
+    {
+      "code": "9425",
+      "company_name": "ＲｅＹｕｕＪａｐａｎ",
+      "market_cap": 15.2,
+      "time": "17:30",
+      "title": "特別損失の計上並びに2026年10月期通期連結及び個別業績予想と実績値との差異に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261210594392.pdf"
+    },
+    {
+      "code": "9425",
+      "company_name": "ＲｅＹｕｕＪａｐａｎ",
+      "market_cap": 15.2,
+      "time": "17:30",
+      "title": "2026年10月期  決算短信〔日本基準〕（連結）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261214596365.pdf"
     },
     {
       "code": "442A",
@@ -2426,6 +2594,30 @@
       "time": "15:30",
       "title": "金銭消費貸借契約の締結に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597153.pdf"
+    },
+    {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 11.9,
+      "time": "17:30",
+      "title": "第17回新株予約権（行使価額修正条項付）の大量行使に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597274.pdf"
+    },
+    {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 11.9,
+      "time": "17:30",
+      "title": "業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597281.pdf"
+    },
+    {
+      "code": "2667",
+      "company_name": "イメージワン",
+      "market_cap": 11.9,
+      "time": "17:30",
+      "title": "開示事項の経過　株式の取得並びに営業外収益及び特別利益の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261215/140120261215597273.pdf"
     },
     {
       "code": "184A",
@@ -2493,7 +2685,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
