@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
-  "company_count": 85,
-  "total_count": 107,
+  "company_count": 89,
+  "total_count": 113,
   "items": [
     {
       "code": "6594",
@@ -50,6 +50,14 @@
       "time": "15:40",
       "title": "2027年3月期 第1四半期決算短信〔ＩＦＲＳ〕（連結）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597740.pdf"
+    },
+    {
+      "code": "6594",
+      "company_name": "ニデック",
+      "market_cap": 21550.6,
+      "time": "17:20",
+      "title": "2027年3月期・半期決算説明",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597881.pdf"
     },
     {
       "code": "4523",
@@ -268,6 +276,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597743.pdf"
     },
     {
+      "code": "4462",
+      "company_name": "石原ケミカル",
+      "market_cap": 373.2,
+      "time": "17:15",
+      "title": "自己株式立会外買付取引（ToSTNeT-3）による自己株式の買付けに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597591.pdf"
+    },
+    {
       "code": "6574",
       "company_name": "Ｇ－コンヴァノ",
       "market_cap": 353.4,
@@ -330,6 +346,14 @@
       "time": "15:45",
       "title": "マザーサン グローバル インベストメンツ ビーブイによる当社株券等に対する公開買付けの開始予定に係る賛同等",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597777.pdf"
+    },
+    {
+      "code": "7238",
+      "company_name": "曙ブレーキ",
+      "market_cap": 309.4,
+      "time": "18:15",
+      "title": "マザーサン グローバル インベストメンツ ビーブイによる曙ブレーキ工業株式会社に対する公開買付けの開始予定及び資本業務提携契約の締結に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597964.pdf"
     },
     {
       "code": "619A",
@@ -612,12 +636,28 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597784.pdf"
     },
     {
+      "code": "3727",
+      "company_name": "Ｇ－ＡＰＬＩＸ",
+      "market_cap": 57.6,
+      "time": "17:30",
+      "title": "（開示事項の経過）会社分割による持株会社体制への移行及び子会社（分割準備会社）の設立に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597698.pdf"
+    },
+    {
       "code": "3988",
       "company_name": "ＳＹＳＨＤ",
       "market_cap": 56.6,
       "time": "16:00",
       "title": "連結子会社間の合併及び存続会社の商号変更に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597449.pdf"
+    },
+    {
+      "code": "1840",
+      "company_name": "土屋ＨＤ",
+      "market_cap": 50.0,
+      "time": "17:45",
+      "title": "（訂正）「役員の異動に関するお知らせ」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597933.pdf"
     },
     {
       "code": "2370",
@@ -666,6 +706,14 @@
       "time": "11:00",
       "title": "株主優待クーポンの利用再開および今後の対応に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597431.pdf"
+    },
+    {
+      "code": "269A",
+      "company_name": "Ｇ－Ｓａｐｅｅｔ",
+      "market_cap": 32.4,
+      "time": "17:30",
+      "title": "株式会社Ancorの株式の取得（子会社化）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261216/140120261216597900.pdf"
     },
     {
       "code": "5129",
@@ -861,7 +909,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
