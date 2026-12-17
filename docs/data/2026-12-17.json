@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
-  "company_count": 120,
-  "total_count": 144,
+  "company_count": 126,
+  "total_count": 151,
   "items": [
     {
       "code": "2914",
@@ -348,6 +348,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261215597362.pdf"
     },
     {
+      "code": "4933",
+      "company_name": "Ｉｎｅ",
+      "market_cap": 400.5,
+      "time": "17:30",
+      "title": "（訂正）ジャンボ株式会社による公開買付届出書の訂正届出書の提出に伴う公開買付開始公告の訂正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598676.pdf"
+    },
+    {
       "code": "4462",
       "company_name": "石原ケミカル",
       "market_cap": 379.4,
@@ -402,6 +410,14 @@
       "time": "15:30",
       "title": "譲渡制限付株式報酬としての新株式発行の払込完了に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598246.pdf"
+    },
+    {
+      "code": "5038",
+      "company_name": "Ｇ－ｅＷｅＬＬ",
+      "market_cap": 313.5,
+      "time": "18:00",
+      "title": "組織変更、執行役員の選任および役員担当の変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598319.pdf"
     },
     {
       "code": "3475",
@@ -804,6 +820,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598649.pdf"
     },
     {
+      "code": "4395",
+      "company_name": "Ｇ－アクリート",
+      "market_cap": 63.9,
+      "time": "20:45",
+      "title": "DAATRA Pte Ltd.との資本業務提携に向けた基本合意に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598848.pdf"
+    },
+    {
       "code": "3189",
       "company_name": "ＡＮＡＰ",
       "market_cap": 59.0,
@@ -850,6 +874,22 @@
       "time": "15:30",
       "title": "取締役の就任辞退に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598597.pdf"
+    },
+    {
+      "code": "3698",
+      "company_name": "ＣＲＩ・ＭＷ",
+      "market_cap": 48.7,
+      "time": "17:30",
+      "title": "事後交付型株式報酬制度に基づく自己株式の処分に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598543.pdf"
+    },
+    {
+      "code": "3698",
+      "company_name": "ＣＲＩ・ＭＷ",
+      "market_cap": 48.7,
+      "time": "17:30",
+      "title": "人事異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598545.pdf"
     },
     {
       "code": "6543",
@@ -922,6 +962,14 @@
       "time": "15:30",
       "title": "AMED「難病・希少疾病治療グローバル研究開発支援事業」に係る補助金の交付決定のお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598295.pdf"
+    },
+    {
+      "code": "4576",
+      "company_name": "Ｇ－ＤＷＴＩ",
+      "market_cap": 37.9,
+      "time": "17:15",
+      "title": "第14回新株予約権（行使価額修正条項付）の大量行使に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598704.pdf"
     },
     {
       "code": "4124",
@@ -1148,6 +1196,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598569.pdf"
     },
     {
+      "code": "7363",
+      "company_name": "Ｇ－ベビーカレンダー",
+      "market_cap": 10.3,
+      "time": "17:15",
+      "title": "連結決算への移行に伴う連結業績予想の公表、個別業績予想の取下げ及び特別利益の計上（見込み）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261217/140120261217598652.pdf"
+    },
+    {
       "code": "1773",
       "company_name": "ＹＴＬ",
       "market_cap": 0,
@@ -1157,7 +1213,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
