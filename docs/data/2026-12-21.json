@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
-  "company_count": 120,
-  "total_count": 141,
+  "company_count": 130,
+  "total_count": 154,
   "items": [
     {
       "code": "8411",
@@ -18,6 +18,14 @@
       "time": "14:00",
       "title": "自己株式の消却に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261217598670.pdf"
+    },
+    {
+      "code": "2503",
+      "company_name": "キリンＨＤ",
+      "market_cap": 23897.9,
+      "time": "19:00",
+      "title": "当社子会社（株式会社ファンケル）における不正アクセスに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500380.pdf"
     },
     {
       "code": "5713",
@@ -90,6 +98,14 @@
       "time": "16:31",
       "title": "（開示事項の変更） 当社孫会社（タイにおけるデジタルアセット事業）の異動（株式譲渡）に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500240.pdf"
+    },
+    {
+      "code": "3350",
+      "company_name": "メタプラネット",
+      "market_cap": 1978.2,
+      "time": "19:00",
+      "title": "臨時株主総会の延会に向けた議決権の事前行使方法及び議決権を行使いただいた株主様への特典内容の拡充等に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500308.pdf"
     },
     {
       "code": "8600",
@@ -236,6 +252,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261217598703.pdf"
     },
     {
+      "code": "464A",
+      "company_name": "Ｇ－ＱＰＳＨＤ",
+      "market_cap": 721.4,
+      "time": "17:30",
+      "title": "投資家の皆さまより寄せられたご質問および回答内容公開のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500103.pdf"
+    },
+    {
+      "code": "9603",
+      "company_name": "Ｈ．Ｉ．Ｓ．",
+      "market_cap": 660.6,
+      "time": "17:30",
+      "title": "主要株主の異動（予定）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500222.pdf"
+    },
+    {
       "code": "5821",
       "company_name": "平河ヒューテ",
       "market_cap": 566.2,
@@ -364,6 +396,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500186.pdf"
     },
     {
+      "code": "9438",
+      "company_name": "エムティーアイ",
+      "market_cap": 278.2,
+      "time": "18:00",
+      "title": "役員異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500279.pdf"
+    },
+    {
       "code": "9319",
       "company_name": "中央倉庫",
       "market_cap": 276.2,
@@ -444,6 +484,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500053.pdf"
     },
     {
+      "code": "5574",
+      "company_name": "Ｇ－ＡＢＥＪＡ",
+      "market_cap": 180.1,
+      "time": "17:30",
+      "title": "譲渡制限付株式報酬としての新株式の発行に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599970.pdf"
+    },
+    {
       "code": "3512",
       "company_name": "日フエルト",
       "market_cap": 173.2,
@@ -500,6 +548,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599968.pdf"
     },
     {
+      "code": "1826",
+      "company_name": "佐田建",
+      "market_cap": 130.6,
+      "time": "17:30",
+      "title": "取締役会の実効性評価に関する評価結果の概要について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599989.pdf"
+    },
+    {
       "code": "3175",
       "company_name": "ＡＰＨＤ",
       "market_cap": 126.2,
@@ -514,6 +570,14 @@
       "time": "16:00",
       "title": "Ｍ＆Ａ・事業承継戦略に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500033.pdf"
+    },
+    {
+      "code": "3175",
+      "company_name": "ＡＰＨＤ",
+      "market_cap": 126.2,
+      "time": "17:50",
+      "title": "資金の借入れに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500309.pdf"
     },
     {
       "code": "5869",
@@ -538,6 +602,14 @@
       "time": "16:00",
       "title": "会社分割（簡易吸収分割)による事業の承継及び特別利益発生の見込みに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599878.pdf"
+    },
+    {
+      "code": "1783",
+      "company_name": "ｆａｎｔａｓｉｓｔａ",
+      "market_cap": 117.8,
+      "time": "17:05",
+      "title": "（開示事項の経過）有償ストックオプション（第10回新株予約権）の消滅に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500152.pdf"
     },
     {
       "code": "6045",
@@ -604,6 +676,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599910.pdf"
     },
     {
+      "code": "5137",
+      "company_name": "Ｇ－スマートドライブ",
+      "market_cap": 97.3,
+      "time": "18:45",
+      "title": "連結子会社からの配当金受領に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500348.pdf"
+    },
+    {
       "code": "4376",
       "company_name": "Ｇ－くふうカンパニー",
       "market_cap": 97.1,
@@ -642,6 +722,14 @@
       "time": "11:30",
       "title": "よくある質問と回答（2026年12月期3Q決算）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261218599666.pdf"
+    },
+    {
+      "code": "6561",
+      "company_name": "Ｇ－ＨＡＮＡＴＯＵＲ",
+      "market_cap": 92.4,
+      "time": "18:00",
+      "title": "連結子会社における固定資産の賃貸借契約に向けた基本合意書締結に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261218599670.pdf"
     },
     {
       "code": "415A",
@@ -956,6 +1044,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500156.pdf"
     },
     {
+      "code": "4736",
+      "company_name": "日本ラッド",
+      "market_cap": 27.6,
+      "time": "17:30",
+      "title": "株式会社ハイスポットの株式の取得（子会社化）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500251.pdf"
+    },
+    {
       "code": "7422",
       "company_name": "東邦レマック",
       "market_cap": 25.5,
@@ -970,6 +1066,14 @@
       "time": "16:00",
       "title": "ストックオプション（新株予約権）の発行に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221599775.pdf"
+    },
+    {
+      "code": "6046",
+      "company_name": "リンクバル",
+      "market_cap": 24.6,
+      "time": "18:30",
+      "title": "第15期定時株主総会付議議案の一部撤回及び招集ご通知の一部修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261221/140120261221500317.pdf"
     },
     {
       "code": "7836",
@@ -1133,7 +1237,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
