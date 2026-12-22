@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "company_count": 137,
-  "total_count": 175,
+  "company_count": 142,
+  "total_count": 183,
   "items": [
     {
       "code": "7013",
@@ -106,6 +106,14 @@
       "time": "11:30",
       "title": "自己株式の取得状況及び取得終了に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261221500307.pdf"
+    },
+    {
+      "code": "9364",
+      "company_name": "上組",
+      "market_cap": 4709.9,
+      "time": "19:30",
+      "title": "株式会社サンリツ株券等（証券コード：9366）に対する公開買付けの開始に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500632.pdf"
     },
     {
       "code": "141A",
@@ -300,6 +308,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500597.pdf"
     },
     {
+      "code": "7177",
+      "company_name": "ＧＭＯＦＨＤ",
+      "market_cap": 1290.8,
+      "time": "17:31",
+      "title": "連結子会社からの配当金受領に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500732.pdf"
+    },
+    {
       "code": "4417",
       "company_name": "Ｇ－グローバルセキュ",
       "market_cap": 1268.9,
@@ -354,6 +370,14 @@
       "time": "15:30",
       "title": "投資有価証券売却益（特別利益）の計上見込みに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500771.pdf"
+    },
+    {
+      "code": "5122",
+      "company_name": "オカモト",
+      "market_cap": 1015.9,
+      "time": "17:30",
+      "title": "OKEHO SASの株式の取得（子会社化）完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222501065.pdf"
     },
     {
       "code": "2653",
@@ -458,6 +482,22 @@
       "time": "16:00",
       "title": "取締役等に対する業績連動型株式報酬制度の導入に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500973.pdf"
+    },
+    {
+      "code": "6309",
+      "company_name": "巴工業",
+      "market_cap": 571.4,
+      "time": "17:30",
+      "title": "2026年10月期 決算説明会資料",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500900.pdf"
+    },
+    {
+      "code": "2986",
+      "company_name": "Ｇ－ＬＡＨＤ",
+      "market_cap": 566.7,
+      "time": "18:30",
+      "title": "業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222500590.pdf"
     },
     {
       "code": "3687",
@@ -740,6 +780,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222501011.pdf"
     },
     {
+      "code": "3068",
+      "company_name": "ＷＤＩ",
+      "market_cap": 193.7,
+      "time": "17:20",
+      "title": "当社連結子会社の異動(持分譲渡)に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261222501066.pdf"
+    },
+    {
       "code": "4418",
       "company_name": "Ｇ－ＪＤＳＣ",
       "market_cap": 191.3,
@@ -978,6 +1026,22 @@
       "time": "10:30",
       "title": "主要株主の異動に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261221500081.pdf"
+    },
+    {
+      "code": "9366",
+      "company_name": "サンリツ",
+      "market_cap": 70.6,
+      "time": "19:30",
+      "title": "2027年３月期の期末配当予想の修正（無配）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261216597886.pdf"
+    },
+    {
+      "code": "9366",
+      "company_name": "サンリツ",
+      "market_cap": 70.6,
+      "time": "19:30",
+      "title": "株式会社上組による当社株券等に対する公開買付けに関する賛同の意見表明及び応募推奨のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261222/140120261217598325.pdf"
     },
     {
       "code": "1447",
@@ -1405,7 +1469,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
