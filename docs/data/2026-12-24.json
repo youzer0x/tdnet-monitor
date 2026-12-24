@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "company_count": 164,
-  "total_count": 207,
+  "company_count": 177,
+  "total_count": 226,
   "items": [
     {
       "code": "6178",
@@ -260,6 +260,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261221599962.pdf"
     },
     {
+      "code": "8129",
+      "company_name": "東邦ＨＤ",
+      "market_cap": 2684.6,
+      "time": "17:15",
+      "title": "（開示事項の経過）新株予約権無償割当て差止めの仮処分の決定に対する保全異議の申立ての結果（差止仮処分決定の取消し等）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503041.pdf"
+    },
+    {
       "code": "3569",
       "company_name": "セーレン",
       "market_cap": 2083.3,
@@ -420,6 +428,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502492.pdf"
     },
     {
+      "code": "6332",
+      "company_name": "月島ＨＤ",
+      "market_cap": 1044.7,
+      "time": "17:30",
+      "title": "JFEエンジニアリング株式会社の水道用鋼管事業の統合に関する協議の中止に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502252.pdf"
+    },
+    {
       "code": "3028",
       "company_name": "アルペン",
       "market_cap": 1026.8,
@@ -508,6 +524,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261223501791.pdf"
     },
     {
+      "code": "3673",
+      "company_name": "ブロドリーフ",
+      "market_cap": 646.8,
+      "time": "18:00",
+      "title": "「2027年-2028年業績計画の再策定に関する経過報告」の公表に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503084.pdf"
+    },
+    {
       "code": "4849",
       "company_name": "エン",
       "market_cap": 629.1,
@@ -588,6 +612,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502521.pdf"
     },
     {
+      "code": "277A",
+      "company_name": "ＷＡＯＨＤ",
+      "market_cap": 473.2,
+      "time": "17:30",
+      "title": "当社株式の貸借銘柄選定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502402.pdf"
+    },
+    {
       "code": "8614",
       "company_name": "東洋証",
       "market_cap": 455.7,
@@ -658,6 +690,14 @@
       "time": "09:30",
       "title": "（開示事項の経過）暗号資産（ビットコイン）の追加購入に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261223501215.pdf"
+    },
+    {
+      "code": "7071",
+      "company_name": "アンビス",
+      "market_cap": 278.5,
+      "time": "19:00",
+      "title": "（開示事項の経過）有償ストック・オプション （第６回新株予約権）の強制行使条項の発効に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503114.pdf"
     },
     {
       "code": "4393",
@@ -916,6 +956,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502271.pdf"
     },
     {
+      "code": "1783",
+      "company_name": "ｆａｎｔａｓｉｓｔａ",
+      "market_cap": 121.7,
+      "time": "17:45",
+      "title": "有償ストックオプション（第11回新株予約権）の発行に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503024.pdf"
+    },
+    {
       "code": "6045",
       "company_name": "Ｇ－レントラックス",
       "market_cap": 119.9,
@@ -980,12 +1028,28 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502722.pdf"
     },
     {
+      "code": "423A",
+      "company_name": "ライオン事務器",
+      "market_cap": 98.8,
+      "time": "19:10",
+      "title": "役員人事に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503130.pdf"
+    },
+    {
       "code": "8705",
       "company_name": "日産証券グループ",
       "market_cap": 98.1,
       "time": "15:30",
       "title": "（経過開示）外部委託先システムへの不正アクセスの発生及び情報漏洩に関するお知らせ（第三報）",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502419.pdf"
+    },
+    {
+      "code": "8705",
+      "company_name": "日産証券グループ",
+      "market_cap": 98.1,
+      "time": "17:15",
+      "title": "（訂正）「連結子会社の商号変更及び本社移転等に関するお知らせ」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502951.pdf"
     },
     {
       "code": "5137",
@@ -1122,6 +1186,14 @@
       "time": "15:30",
       "title": "AIエージェント基盤を運営する米国Robutler社との合弁会社設立に向けた基本合意書締結に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502599.pdf"
+    },
+    {
+      "code": "3839",
+      "company_name": "ＯＤＫ",
+      "market_cap": 52.7,
+      "time": "19:48",
+      "title": "当社が提供する「教育研修事業総合サイト」向けシステムへの不正アクセスに関するお詫びとお知らせ（速報）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502838.pdf"
     },
     {
       "code": "5194",
@@ -1300,6 +1372,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502164.pdf"
     },
     {
+      "code": "7037",
+      "company_name": "テノ．",
+      "market_cap": 36.2,
+      "time": "18:00",
+      "title": "（開示事項の経過）ピジョンハーツ株式会社の株式取得（子会社化） の実行日確定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502812.pdf"
+    },
+    {
+      "code": "7037",
+      "company_name": "テノ．",
+      "market_cap": 36.2,
+      "time": "18:00",
+      "title": "資金の借入に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502802.pdf"
+    },
+    {
       "code": "5994",
       "company_name": "ファインシンター",
       "market_cap": 35.7,
@@ -1364,12 +1452,44 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502643.pdf"
     },
     {
+      "code": "7477",
+      "company_name": "ムラキ",
+      "market_cap": 29.3,
+      "time": "17:50",
+      "title": "株式会社イクヨに対する「情報提供請求書」への回答受領のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503071.pdf"
+    },
+    {
+      "code": "8013",
+      "company_name": "ナイガイ",
+      "market_cap": 25.2,
+      "time": "17:30",
+      "title": "主要株主である筆頭株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503035.pdf"
+    },
+    {
       "code": "9562",
       "company_name": "Ｇ－ビジネスコーチ",
       "market_cap": 24.2,
       "time": "15:30",
       "title": "事業計画及び成長可能性に関する事項",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261217598862.pdf"
+    },
+    {
+      "code": "9562",
+      "company_name": "Ｇ－ビジネスコーチ",
+      "market_cap": 24.2,
+      "time": "18:30",
+      "title": "当社の「その他の関係会社」に関する事項について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502410.pdf"
+    },
+    {
+      "code": "9562",
+      "company_name": "Ｇ－ビジネスコーチ",
+      "market_cap": 24.2,
+      "time": "18:30",
+      "title": "その他の関係会社の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502447.pdf"
     },
     {
       "code": "5618",
@@ -1394,6 +1514,14 @@
       "time": "16:00",
       "title": "執行役員の辞任に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502857.pdf"
+    },
+    {
+      "code": "142A",
+      "company_name": "Ｇ－ジンジブ",
+      "market_cap": 20.0,
+      "time": "18:30",
+      "title": "(訂正)「執行役員の辞任に関するお知らせ」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503099.pdf"
     },
     {
       "code": "8247",
@@ -1490,6 +1618,22 @@
       "time": "15:30",
       "title": "支配株主等に関する事項について",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502481.pdf"
+    },
+    {
+      "code": "9244",
+      "company_name": "Ｇ－デジタリフト",
+      "market_cap": 15.6,
+      "time": "17:30",
+      "title": "支配株主等に関する事項について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261222501152.pdf"
+    },
+    {
+      "code": "9244",
+      "company_name": "Ｇ－デジタリフト",
+      "market_cap": 15.6,
+      "time": "17:30",
+      "title": "新経営体制に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503047.pdf"
     },
     {
       "code": "4388",
@@ -1604,6 +1748,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224502700.pdf"
     },
     {
+      "code": "519A",
+      "company_name": "Ｇ－ベーシック",
+      "market_cap": 12.6,
+      "time": "18:00",
+      "title": "当社サービス「ferret One」への不正アクセスによる外部サービス連携用認証情報の不正取得および 個人情報の漏えいに関するお知らせ（第二報）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261224/140120261224503078.pdf"
+    },
+    {
       "code": "9330",
       "company_name": "Ｇ－揚羽",
       "market_cap": 12.6,
@@ -1661,7 +1813,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
