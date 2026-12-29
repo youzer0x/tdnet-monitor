@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
-  "company_count": 35,
-  "total_count": 41,
+  "company_count": 38,
+  "total_count": 44,
   "items": [
     {
       "code": "8306",
@@ -52,6 +52,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504795.pdf"
     },
     {
+      "code": "3350",
+      "company_name": "メタプラネット",
+      "market_cap": 2182.81,
+      "time": "17:30",
+      "title": "株式会社メタプラネット・ベンチャーズを通じたナッジ株式会社への投資に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504905.pdf"
+    },
+    {
       "code": "9267",
       "company_name": "ゲンキードラッグ",
       "market_cap": 1187.3,
@@ -82,6 +90,14 @@
       "time": "16:00",
       "title": "株式会社Wisdomによる当社株式に対する公開買付けの結果並びに親会社、その他の関係会社、主要株主である筆頭株主及び主要株主の異動に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504872.pdf"
+    },
+    {
+      "code": "3093",
+      "company_name": "トレファク",
+      "market_cap": 411.75,
+      "time": "18:00",
+      "title": "当社ECサイトへの不正アクセスによる個人情報漏えいのおそれに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504936.pdf"
     },
     {
       "code": "2935",
@@ -236,6 +252,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504854.pdf"
     },
     {
+      "code": "6634",
+      "company_name": "ＪＮグループ",
+      "market_cap": 30.98,
+      "time": "18:00",
+      "title": "（訂正）「2026年11月期　中間決算短信〔日本基準〕（連結）」及び「2026年11月期　第３四半期決算短信〔日本基準〕（連結）」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261229/140120261229504955.pdf"
+    },
+    {
       "code": "335A",
       "company_name": "Ｇ－ミライロ",
       "market_cap": 29.9,
@@ -333,7 +357,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
