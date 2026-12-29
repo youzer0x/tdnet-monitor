@@ -6,7 +6,7 @@ J-Quants V2 のバリュエーション指標 API (/equities/valuation) の MktC
 MktCap が無い銘柄 (新規上場後、最初の決算短信前等) は market_cap_yahoo に委譲する。
 
 取得方式（要点）:
-  時価総額(億円) = MktCap(百万円) / 100（小数1桁に丸め）
+  時価総額(億円) = MktCap(百万円) / 100（判定用の精度を保持）
   - MktCap は J-Quants が「当日終値 × 自己株式を控除した株式数」で算出した値（分割・併合対応済）。
     発行済株式数ベースの時価総額より、自己株式相当分だけ小さくなる。
   - 全銘柄を日付指定で一括取得し、当日に無ければ最大 LOOKBACK_DAYS 日さかのぼる。
@@ -21,6 +21,8 @@ Yahoo インポートは遅延（フォールバック時のみ）。
 import os
 import time
 import requests
+import math
+from dataclasses import dataclass
 from datetime import date, timedelta
 from collections import Counter
 
@@ -28,12 +30,48 @@ from collections import Counter
 BASE = "https://api.jquants.com/v2"
 TIMEOUT = 20
 MAX_RETRY = 5
+_MAX_PAGES = 50
 LOOKBACK_DAYS = 5
 
 # (prices, price_date) を target_date ごとにキャッシュ。
 _PRICES_CACHE: dict[date, tuple[dict[str, float], date]] = {}
 # ({Code(5桁): 時価総額(億円)}, 採用日) を target_date ごとにキャッシュ。
-_VALUATION_CACHE: dict[date, tuple[dict[str, float], date]] = {}
+# 値 None は「行はあるが MktCap が異常値」（取得失敗扱い・Yahoo へは流さない）。
+_VALUATION_CACHE: dict[date, tuple[dict[str, float | None], date]] = {}
+
+
+def _get_json(headers: dict, path: str, params: dict) -> dict:
+    """1リクエストを再試行つきで実行し、JSON ボディを返す。
+
+    - 429: MAX_RETRY 回まで待って再試行。尽きたら RuntimeError。
+    - 429 以外の 4xx（401/403/400 等）: 待っても回復しないので再試行せず即 HTTPError。
+    - 5xx・通信エラー・JSON 破損: MAX_RETRY 回まで指数バックオフで再試行。尽きたら最後の例外。
+    """
+    for attempt in range(MAX_RETRY):
+        last = attempt == MAX_RETRY - 1
+        try:
+            r = requests.get(f"{BASE}{path}", headers=headers, params=params, timeout=TIMEOUT)
+            if r.status_code == 429:
+                if not last:
+                    time.sleep(2 ** attempt)
+                continue
+            r.raise_for_status()
+            body = r.json()
+        except requests.HTTPError as e:
+            status = getattr(e.response, "status_code", None)
+            if last or (status is not None and 400 <= status < 500):
+                raise
+            time.sleep(1.5 ** attempt)
+            continue
+        except requests.RequestException:
+            if last:
+                raise
+            time.sleep(1.5 ** attempt)
+            continue
+        if not isinstance(body, dict):
+            raise RuntimeError(f"unexpected response (not a JSON object): {path}")
+        return body
+    raise RuntimeError("valuation request exhausted retries")
 
 
 def _request(api_key: str, path: str, params: dict) -> list[dict]:
@@ -41,30 +79,17 @@ def _request(api_key: str, path: str, params: dict) -> list[dict]:
     headers = {"x-api-key": api_key}
     out: list[dict] = []
     page_key: str | None = None
-    for _ in range(50):
+    for _ in range(_MAX_PAGES):
         p = dict(params)
         if page_key:
             p["pagination_key"] = page_key
-        body: dict | None = None
-        for attempt in range(MAX_RETRY):
-            try:
-                r = requests.get(f"{BASE}{path}", headers=headers, params=p, timeout=TIMEOUT)
-                if r.status_code == 429:
-                    time.sleep(2 ** attempt)
-                    continue
-                r.raise_for_status()
-                body = r.json()
-                break
-            except requests.RequestException:
-                if attempt == MAX_RETRY - 1:
-                    raise
-                time.sleep(1.5 ** attempt)
-        if body is None:
-            break
-        out.extend(body.get("data", []))
+        body = _get_json(headers, path, p)
+        out.extend(body.get("data") or [])
         page_key = body.get("pagination_key")
         if not page_key:
             break
+    if page_key:
+        raise RuntimeError("valuation pagination did not finish")
     return out
 
 
@@ -94,23 +119,57 @@ def prime_price_cache(target_date: date, prices: dict[str, float]) -> None:
 
 
 def _mktcap_oku(million_yen: float | None) -> float | None:
-    """valuation API の MktCap（百万円）を億円（小数1桁）に換算する。"""
+    """Convert without rounding: thresholds must be applied to the raw value."""
     if million_yen is None:
         return None
-    return round(float(million_yen) / 100, 1)
+    value = float(million_yen) / 100
+    if not math.isfinite(value) or value < 0:
+        raise ValueError("MktCap must be finite and non-negative")
+    return value
 
 
-def _fetch_valuation_mktcaps(api_key: str, target_date: date) -> tuple[dict[str, float], date]:
+def _fetch_valuation_mktcaps(
+    api_key: str, target_date: date
+) -> tuple[dict[str, float | None], date]:
     """target_date から最大 LOOKBACK_DAYS 遡って MktCap が得られる日の全銘柄分を返す。
-    返り値: ({Code(5桁): 時価総額(億円)}, 採用日)。MktCap が null の行は含めない。
+    返り値: ({Code(5桁): 時価総額(億円) | None}, 採用日)。MktCap が null の行は含めない。
     全日空でも ({}, target_date) をキャッシュし、同一実行内で再取得しない。
+
+    MktCap が異常値（負・非有限・非数値）の行は、その銘柄だけ値 None で記録して WARN を出す
+    （1行の異常で全銘柄の時価総額を失わない）。値 None は「API の異常」であり、null（新規上場等
+    ＝辞書に入れない）とは区別する: compute_one は取得失敗として扱い、Yahoo へは流さない。
+
+    MktCap の入った行があるのに使える値が1件も無い日（全行が異常値・Code 欠落）は、応答全体が
+    壊れているとみなして ValueError を送出する（前日へ遡らない）。呼び出し側はこれを valuation の
+    取得失敗として扱うので、行の無い銘柄も含めて全銘柄が取得失敗になり、Yahoo へは流れない。
     """
     if target_date in _VALUATION_CACHE:
         return _VALUATION_CACHE[target_date]
     for back in range(LOOKBACK_DAYS + 1):
         d = target_date - timedelta(days=back)
         rows = _request(api_key, "/equities/valuation", {"date": d.isoformat()})
-        mcaps = {r["Code"]: _mktcap_oku(r["MktCap"]) for r in rows if r.get("MktCap") is not None}
+        mcaps: dict[str, float | None] = {}
+        unkeyed = 0
+        for r in rows:
+            code, raw = r.get("Code"), r.get("MktCap")
+            if raw is None:
+                continue
+            if not isinstance(code, str) or not code:
+                unkeyed += 1    # どの銘柄の値か特定できない行は使えない
+                continue
+            try:
+                mcaps[code] = _mktcap_oku(raw)
+            except (TypeError, ValueError, OverflowError):
+                mcaps[code] = None
+        invalid = sum(1 for v in mcaps.values() if v is None)
+        if invalid:
+            print(f"  WARN: valuation for {d}: {invalid} code(s) with invalid MktCap "
+                  "(treated as unavailable; no Yahoo fallback)")
+        if unkeyed:
+            print(f"  WARN: valuation for {d}: ignored {unkeyed} row(s) without a usable Code")
+        if (invalid or unkeyed) and invalid == len(mcaps):
+            raise ValueError(f"valuation for {d} has no usable MktCap "
+                             f"({invalid} invalid, {unkeyed} without Code)")
         if mcaps:
             if d != target_date:
                 print(f"  WARN: valuation MktCap for {target_date} not available; using {d} "
@@ -156,8 +215,9 @@ def compute_one(api_key: str, code4: str, prices: dict[str, float], price_date: 
       source ∈ {"jquants", "yahoo", "skipped_non_tse", None}
       - "jquants": valuation API の MktCap（自己株式控除後の株数ベース）
       - "yahoo"  : MktCap が null（新規上場等）→ Yahoo フォールバック
-      - None     : 取得失敗。valuation API の失敗時・全銘柄空の時は Yahoo へ流さない
-                   （失敗は空としてキャッシュし、同一実行内で再試行しない）
+      - None     : 取得失敗。valuation API の失敗時・全銘柄空の時・その銘柄の MktCap が
+                   異常値（負・非有限・非数値）の時は Yahoo へ流さない
+                   （API 失敗は空としてキャッシュし、同一実行内で再試行しない）
     """
     code5 = (code4 + "0") if len(code4) == 4 else code4
     if prices.get(code5) is None and prices.get(code4) is None:
@@ -172,22 +232,50 @@ def compute_one(api_key: str, code4: str, prices: dict[str, float], price_date: 
     if not mcaps:
         return None, None, None, 1.0, None
 
-    mcap = mcaps.get(code5)
-    if mcap is None:
-        mcap = mcaps.get(code4)
-    if mcap is not None:
-        return mcap, None, None, 1.0, "jquants"
+    for key in (code5, code4):
+        if key in mcaps:
+            mcap = mcaps[key]
+            if mcap is None:
+                # 行はあるが MktCap が異常値 → 取得失敗（API の異常なので Yahoo へは流さない）
+                return None, None, None, 1.0, None
+            return mcap, None, None, 1.0, "jquants"
 
-    # 東証銘柄だが MktCap 無し → Yahoo フォールバック（遅延インポート）
+    # 東証銘柄だが MktCap 無し → Yahoo フォールバック（遅延インポート）。
+    # Yahoo の銘柄 URL は 4 桁表記なので、5 桁で渡されても正規化してから引く。
     try:
         from market_cap_yahoo import fetch_market_cap_yahoo
-        yahoo_value = fetch_market_cap_yahoo(code4)
+        yahoo_value = fetch_market_cap_yahoo(_normalize_code(code4))
     except Exception:
         yahoo_value = None
     if yahoo_value is not None:
         return yahoo_value, None, None, 1.0, "yahoo"
 
     return None, None, None, 1.0, None
+
+
+@dataclass(frozen=True)
+class MarketCapResult:
+    value_oku: float | None
+    source: str | None
+    valuation_date: date | None
+    status: str
+
+
+def compute_one_detailed(api_key, code4, prices, price_date):
+    """Expose missing data separately from a valid (possibly below-floor) value.
+
+    The original five-element compute_one API remains available to consumers.
+    Yahoo provides a current quote, not a verified historical valuation date.
+    """
+    value, _shares, _period, _correction, source = compute_one(api_key, code4, prices, price_date)
+    if value is None:
+        return MarketCapResult(None, source, None, "unavailable")
+    if not math.isfinite(value) or value < 0:
+        return MarketCapResult(None, source, None, "unavailable")
+    if source == "yahoo":
+        return MarketCapResult(value, source, None, "yahoo")
+    used = _VALUATION_CACHE.get(price_date, ({}, price_date))[1]
+    return MarketCapResult(value, source, used, "current" if used == price_date else "previous")
 
 
 def fetch_market_caps(codes: set[str], target_date: date) -> dict[str, float]:
@@ -201,12 +289,17 @@ def fetch_market_caps(codes: set[str], target_date: date) -> dict[str, float]:
     try:
         prices, price_date = _fetch_close_prices(api_key, target_date)
     except Exception as e:
-        print(f"  !!! Close prices fetch failed: {type(e).__name__}: {e}")
-        prices, price_date = {}, target_date
+        print(f"  !!! Close prices fetch failed: {type(e).__name__}: {e}. Returning empty.")
+        return {}
     print(f"    Close prices: {len(prices)} codes (date={price_date})")
+    if not prices:
+        # 終値が無いと東証銘柄かを判定できず全銘柄が対象外になる。valuation を叩かずに打ち切る。
+        print("  !!! No close prices in the lookback window. Returning empty.")
+        return {}
     try:
         mcaps, mcap_date = _fetch_valuation_mktcaps(api_key, price_date)
-        print(f"    Valuation MktCap: {len(mcaps)} codes (date={mcap_date})")
+        usable = sum(1 for v in mcaps.values() if v is not None)
+        print(f"    Valuation MktCap: {usable} codes (date={mcap_date})")
         if not mcaps:
             print("  !!! Valuation returned no MktCap. Returning empty.")
             return {}

@@ -1,11 +1,11 @@
 {
   "source": "market-scripts-common",
-  "version": "2.0.0",
-  "commit": "2470e24",
-  "synced_at": "2026-09-24",
+  "version": "2.2.0",
+  "commit": "783fa1b",
+  "synced_at": "2026-12-29",
   "files": {
-    "market_cap_jquants.py": "e0d8e245d139da7f8ce4307aa7942125a3e6857017ae32002c79081ab1fad3bb",
-    "market_cap_yahoo.py": "7e46bd88f3cd88da5f9784e0564f4241975537550f567659635c96b851623538",
-    "check_vendor.py": "9c23674c1339d9ea40bbca884a502168c796418c8a76429c6e5ca86c77be53e2"
+    "market_cap_jquants.py": "e19986647ab4f50b3672cd2f455f885802af9110c06c9a58b6712e908c9930c8",
+    "market_cap_yahoo.py": "9afbed1113dda0ab4a5f6b3612114f11d248901f29c1b89c1d011fb84768bd81",
+    "check_vendor.py": "61f0cd4a399e65aa12138e241bd52014d853f79c108224d3bda068670ab69f2b"
   }
 }
