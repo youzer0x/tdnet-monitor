@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "company_count": 88,
-  "total_count": 108,
+  "company_count": 96,
+  "total_count": 119,
   "items": [
     {
       "code": "8316",
@@ -26,6 +26,14 @@
       "time": "15:30",
       "title": "自己株式の取得状況および取得終了に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261221500170.pdf"
+    },
+    {
+      "code": "2371",
+      "company_name": "カカクコム",
+      "market_cap": 7583.2,
+      "time": "17:30",
+      "title": "Kamgras １株式会社による株式会社カカクコム（証券コード：2371）の株券等に対する公開買付けの買付条件等の変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504697.pdf"
     },
     {
       "code": "2871",
@@ -260,6 +268,14 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504492.pdf"
     },
     {
+      "code": "3763",
+      "company_name": "プロシップ",
+      "market_cap": 446.0,
+      "time": "17:30",
+      "title": "(訂正)  「2027年３月期 第１四半期決算短信[日本基準]（連結）」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504501.pdf"
+    },
+    {
       "code": "9052",
       "company_name": "山陽電鉄",
       "market_cap": 425.5,
@@ -290,6 +306,30 @@
       "time": "11:00",
       "title": "通期業績予想の修正及び投資有価証券売却に伴う特別利益計上見込みに関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261225503895.pdf"
+    },
+    {
+      "code": "7383",
+      "company_name": "ネットプロＨＤ",
+      "market_cap": 291.5,
+      "time": "17:30",
+      "title": "連結子会社による株式会社スムーズとの保証取引および債権流動化スキームを含む包括的な業務連携の検討開始のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504644.pdf"
+    },
+    {
+      "code": "6279",
+      "company_name": "瑞光",
+      "market_cap": 231.1,
+      "time": "18:15",
+      "title": "2027年２月期  第３四半期決算短信〔日本基準〕（連結）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504272.pdf"
+    },
+    {
+      "code": "6279",
+      "company_name": "瑞光",
+      "market_cap": 231.1,
+      "time": "18:15",
+      "title": "2027年２月期 通期業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504281.pdf"
     },
     {
       "code": "2882",
@@ -708,6 +748,38 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504534.pdf"
     },
     {
+      "code": "220A",
+      "company_name": "ファベル",
+      "market_cap": 27.3,
+      "time": "17:40",
+      "title": "【速報】不正アクセスによる情報漏えいに関するお知らせとお詫び",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504609.pdf"
+    },
+    {
+      "code": "3807",
+      "company_name": "Ｇ－フィスコ",
+      "market_cap": 26.1,
+      "time": "18:00",
+      "title": "株式会社ＣＡＩＣＡ　ＤＩＧＩＴＡＬによる自己株式の買付けへの応募並びに特別利益及び法人税等調整額（益）の計上見込みに関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504627.pdf"
+    },
+    {
+      "code": "9237",
+      "company_name": "Ｇ－笑美面",
+      "market_cap": 25.5,
+      "time": "17:30",
+      "title": "（訂正）「2026年10月期 通期決算説明資料」の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504513.pdf"
+    },
+    {
+      "code": "9237",
+      "company_name": "Ｇ－笑美面",
+      "market_cap": 25.5,
+      "time": "17:30",
+      "title": "（訂正・数値データ訂正）「2026年10月期 決算短信〔日本基準〕（連結）」等の一部訂正について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504505.pdf"
+    },
+    {
       "code": "265A",
       "company_name": "Ｇ－エイチエムコム",
       "market_cap": 22.8,
@@ -844,6 +916,22 @@
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504615.pdf"
     },
     {
+      "code": "7063",
+      "company_name": "Ｇ－Ｂｉｒｄｍａｎ",
+      "market_cap": 11.1,
+      "time": "18:00",
+      "title": "系統用蓄電池設備２号基の譲渡方針の決定及び再売却に関する合意書の締結に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504712.pdf"
+    },
+    {
+      "code": "7063",
+      "company_name": "Ｇ－Ｂｉｒｄｍａｎ",
+      "market_cap": 11.1,
+      "time": "19:00",
+      "title": "（開示事項の変更）資金の借入に係る返済期日の延長に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261228/140120261228504730.pdf"
+    },
+    {
       "code": "4265",
       "company_name": "Ｇ－ＩＧＳ",
       "market_cap": 10.1,
@@ -869,7 +957,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
