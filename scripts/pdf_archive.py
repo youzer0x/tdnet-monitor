@@ -14,6 +14,8 @@ TDnet の配信サーバ (release.tdnet.info) は PDF を約1か月（スライ�
   - 配信元から既に消えている (404/410) 項目は pdf_url="" とし pdf_expired=True を付す。
   - アップロード失敗・一時エラーの項目は pdf_url を据え置き、次回実行で再試行する
     （remirror_recent が直近数日分の JSON を毎回見直して拾う）。
+  - GitHub 側の障害が長引いて再試行を使い切ったら、その実行での gh 操作は打ち切る
+    （退避待ちで通知が遅れるのを防ぐ。残りは次回以降の実行が続きから処理する）。
 
 外部の第三者アーカイブには一切依存しない。アップロードは `gh` CLI（GitHub Actions
 では自動認証、ローカルでは `gh auth login` 済みであること）を使う。
@@ -24,13 +26,14 @@ import re
 import sys
 import json
 import time
-import glob
 import shutil
 import tempfile
 import subprocess
 from datetime import date, timedelta
 
 import requests
+
+from daily_store import RETAIN_DAYS, file_date, iter_daily_files, write_json_atomic
 
 # 既に退避済みの URL（GitHub Release アセット）を見分けるための目印
 ARCHIVE_URL_MARKER = "/releases/download/"
@@ -148,7 +151,7 @@ def _is_rate_limited(blob: str) -> bool:
     return ("secondary rate limit" in b
             or "api rate limit exceeded" in b
             or "you have exceeded a secondary" in b
-            or "rate limit" in b and "exceeded" in b)
+            or ("rate limit" in b and "exceeded" in b))
 
 
 # GitHub 側の一時障害・ネットワーク断を示す文言（gh の stderr）。数十秒〜数分で解消するので再試行する。
@@ -161,6 +164,25 @@ _TRANSIENT_MARKERS = (
     "i/o timeout",
 )
 _HTTP_5XX_RE = re.compile(r"\bhttp\s*50[234]\b")
+
+# gh 1回あたりの上限（秒）。通信が固まった gh が step の timeout まで居座るのを防ぐ。
+GH_TIMEOUT = 600
+
+# 一時エラーの再試行を使い切った（または gh が固まった）ら True。以後の gh 呼び出しは実行せず
+# 即座に失敗を返す。GitHub 側の障害が長引いた時に、呼び出し1回ごとの再試行待ち（最大約12分）が
+# 積み上がって通知まで辿り着けなくなるのを防ぐ。残りは次回以降の実行が続きから処理する（冪等）。
+_gh_unavailable = False
+
+
+def gh_unavailable() -> bool:
+    """この実行中に GitHub が使えないと判断済みか。"""
+    return _gh_unavailable
+
+
+def reset_gh_state() -> None:
+    """「GitHub が使えない」判断を取り消す（長時間の一括処理で対象ごとに仕切り直す用）。"""
+    global _gh_unavailable
+    _gh_unavailable = False
 
 
 def _is_transient(blob: str) -> bool:
@@ -178,19 +200,32 @@ def _run_gh(cmd: list[str], what: str, attempts: int = 6) -> subprocess.Complete
     一次の時間あたり上限を使い切った場合は短いバックオフでは解除されないため、
     数回で諦めて呼び出し側がエラー計上 → 後続の再実行で続きから処理する（冪等）。
     それ以外のエラー（存在しないリリース等）は即座に返す。
+
+    再試行を使い切った、または gh が GH_TIMEOUT 秒応答しなかった場合は GitHub が使えないと
+    判断し、以後の呼び出しは実行せずに失敗を返す（reset_gh_state で解除）。
     """
+    global _gh_unavailable
+    if _gh_unavailable:
+        return subprocess.CompletedProcess(cmd, 1, "", "skipped: GitHub unavailable earlier in this run")
     res = None
     for i in range(attempts):
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace", timeout=GH_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            res = subprocess.CompletedProcess(cmd, 124, "", f"gh timed out after {GH_TIMEOUT}s")
+            break  # 固まった gh を何度も待たない
         if res.returncode == 0:
             return res
-        blob = res.stderr + res.stdout
-        if _is_transient(blob):
-            wait = min(300, 30 * (2 ** i))  # 30,60,120,240,300...
-            print(f"    … GitHub transient error on {what}; wait {wait}s and retry (attempt {i + 1})")
-            time.sleep(wait)
-            continue
-        return res  # 一時エラー以外は再試行しない
+        if not _is_transient((res.stderr or "") + (res.stdout or "")):
+            return res  # 一時エラー以外は再試行しない
+        if i == attempts - 1:
+            break  # 最後の試行の後は待たない
+        wait = min(300, 30 * (2 ** i))  # 30,60,120,240,300
+        print(f"    … GitHub transient error on {what}; wait {wait}s and retry (attempt {i + 1})")
+        time.sleep(wait)
+    _gh_unavailable = True
+    print(f"    ! giving up on {what}; skipping further gh calls in this run")
     return res
 
 
@@ -309,8 +344,10 @@ def mirror_json_file(
 
     items = data.get("items", [])
     try:
-        d = date.fromisoformat(data.get("date") or os.path.basename(json_path)[:-5])
+        d = date.fromisoformat(data["date"]) if data.get("date") else file_date(json_path)
     except (ValueError, TypeError):
+        d = None
+    if d is None:
         print(f"    ! cannot determine date for {json_path}; skip")
         return {"skip": len(items)}
 
@@ -323,6 +360,12 @@ def mirror_json_file(
         part_fill[tag] = len(a)
         for name in a:
             asset_to_tag[name] = tag
+    if _gh_unavailable:
+        # 既存アセットの配置が分からないまま進めると、退避済みの PDF を取り直したり、
+        # 配信元から消えた退避済み項目を「公開終了」と誤記録したりする。次回実行に任せる。
+        pending = sum(1 for it in items if _points_to_tdnet(it))
+        print(f"    ! GitHub unavailable; leaving {pending} PDFs for a later run")
+        return {"archived": 0, "already": 0, "expired": 0, "error": pending, "skip": 0}
     if not part_tags:
         part_tags = [_part_tag(d, 1)]
         part_fill[part_tags[0]] = 0
@@ -401,8 +444,7 @@ def mirror_json_file(
                 stats["archived"] -= len(entries)
                 stats["error"] += len(entries)  # 書き換えず据え置き
 
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        write_json_atomic(json_path, data)
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
@@ -423,13 +465,15 @@ def _list_release_tags(repo: str) -> list[str]:
             if _RELEASE_TAG_RE.match(ln.strip())]
 
 
+def _points_to_tdnet(item: dict) -> bool:
+    """項目の PDF リンクがまだ配信元(TDnet)を指しているか（＝未退避）。"""
+    url = item.get("pdf_url") or ""
+    return TDNET_HOST in url and ARCHIVE_URL_MARKER not in url
+
+
 def _needs_mirror(data: dict) -> bool:
     """日次 JSON に、まだ配信元(TDnet)を指したままの PDF が1件でもあるか。"""
-    for it in data.get("items", []):
-        url = it.get("pdf_url") or ""
-        if TDNET_HOST in url and ARCHIVE_URL_MARKER not in url:
-            return True
-    return False
+    return any(_points_to_tdnet(it) for it in data.get("items", []))
 
 
 def remirror_recent(
@@ -447,14 +491,8 @@ def remirror_recent(
     """
     stats = {"checked": 0, "mirrored": 0, "archived": 0, "error": 0}
     start = today - timedelta(days=lookback_days)
-    for fp in sorted(glob.glob(os.path.join(data_dir, "*.json"))):
+    for d, fp in iter_daily_files(data_dir):
         name = os.path.basename(fp)
-        if name == "manifest.json":
-            continue
-        try:
-            d = date.fromisoformat(name[:-5])
-        except ValueError:
-            continue
         if not (start <= d < today):
             continue
         try:
@@ -493,7 +531,7 @@ def cleanup_expired_assets(
     """
     repo = repo or repo_slug()
     if cutoff_date is None:
-        cutoff_date = date.today() - timedelta(days=90)
+        cutoff_date = date.today() - timedelta(days=RETAIN_DAYS)
 
     stats = {"deleted_releases": 0, "kept": 0, "unparsed": 0, "errors": 0}
     deleted = 0
@@ -508,15 +546,15 @@ def cleanup_expired_assets(
         if td >= cutoff_date:
             stats["kept"] += 1               # 保持期間内
             continue
-        # td < cutoff_date → 91日以上経過 → リリースごと削除
+        # td < cutoff_date → 保持期間を過ぎた → リリースごと削除
         if dry_run:
             print(f"    [dry-run] would delete release {tag} ({td})")
             stats["deleted_releases"] += 1
             deleted += 1
             continue
-        res = subprocess.run(
+        res = _run_gh(
             ["gh", "release", "delete", tag, "--cleanup-tag", "-y", "--repo", repo],
-            capture_output=True, text=True,
+            f"delete {tag}",
         )
         if res.returncode == 0:
             stats["deleted_releases"] += 1
@@ -524,6 +562,8 @@ def cleanup_expired_assets(
         else:
             stats["errors"] += 1
             print(f"    ! release delete failed ({tag}): {res.stderr.strip()[:200]}")
+            if _gh_unavailable:
+                break  # 残りは次回の実行で消す（冪等）
         if throttle:
             time.sleep(throttle)
 
@@ -568,17 +608,18 @@ def refresh_tdnet_availability(
 
     stats = {"alive": 0, "dead": 0, "skipped": 0, "changed": 0, "unparsed": 0}
 
-    for fp in sorted(glob.glob(os.path.join(data_dir, "*.json"))):
-        if os.path.basename(fp) == "manifest.json":
-            continue
+    for name_date, fp in iter_daily_files(data_dir):
         try:
             with open(fp, "r", encoding="utf-8") as f:
                 data = json.load(f)
         except (OSError, json.JSONDecodeError):
             stats["unparsed"] += 1
             continue
+        if not isinstance(data, dict):
+            stats["unparsed"] += 1
+            continue
         try:
-            d = date.fromisoformat(data.get("date") or os.path.basename(fp)[:-5])
+            d = date.fromisoformat(data["date"]) if data.get("date") else name_date
         except (ValueError, TypeError):
             stats["unparsed"] += 1
             continue
@@ -612,8 +653,7 @@ def refresh_tdnet_availability(
 
         if new_val != cur:
             data["tdnet_available"] = new_val
-            with open(fp, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
+            write_json_atomic(fp, data)
             stats["changed"] += 1
         stats["alive" if new_val else "dead"] += 1
 
@@ -622,13 +662,14 @@ def refresh_tdnet_availability(
 
 def _status_report(data_dir: str) -> None:
     """ネットワークを使わず、各 JSON の退避状況（URL ホスト別）を集計表示する。"""
-    files = sorted(glob.glob(os.path.join(data_dir, "*.json")))
     grand = {"archived": 0, "tdnet": 0, "expired": 0, "none": 0}
-    for fp in files:
-        if os.path.basename(fp) == "manifest.json":
+    for _d, fp in iter_daily_files(data_dir):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"{os.path.basename(fp)[:-5]}  ! unreadable ({type(e).__name__})")
             continue
-        with open(fp, "r", encoding="utf-8") as f:
-            data = json.load(f)
         c = {"archived": 0, "tdnet": 0, "expired": 0, "none": 0}
         for it in data.get("items", []):
             url = it.get("pdf_url", "") or ""
@@ -653,7 +694,7 @@ if __name__ == "__main__":
     #   python pdf_archive.py <data_dir>                    # 退避状況の集計のみ（ネット不要）
     #   python pdf_archive.py <path/to/date.json>           # その日を退避（gh 認証必要）
     #   python pdf_archive.py --cleanup [YYYY-MM-DD] [--dry-run]
-    #       cutoff より前(=保持外)の Release アセットを削除。日付省略時は今日-90日。
+    #       cutoff より前(=保持外)の Release アセットを削除。日付省略時は今日-RETAIN_DAYS日。
     #   python pdf_archive.py --availability <data_dir>
     #       各日次 JSON の tdnet_available を実応答で更新（gh 不要・ネット必要）。
     if len(sys.argv) < 2:
@@ -672,7 +713,7 @@ if __name__ == "__main__":
         rest = sys.argv[2:]
         dry = "--dry-run" in rest
         rest = [a for a in rest if a != "--dry-run"]
-        cutoff = date.fromisoformat(rest[0]) if rest else (date.today() - timedelta(days=90))
+        cutoff = date.fromisoformat(rest[0]) if rest else (date.today() - timedelta(days=RETAIN_DAYS))
         if not gh_available():
             print("gh CLI not found / not authenticated.")
             sys.exit(1)

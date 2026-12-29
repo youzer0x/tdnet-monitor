@@ -7,6 +7,8 @@ ETF/ETN/REIT/インフラファンド等を正確に判定する。証券コー�
 JPX 側の URL 変更・一時障害で取得できない間に除外が黙って無効化されるのを防ぐため、
 最後に取得できた除外コード集合を cache/jpx_excluded.json に保存し、取得失敗時はそれを使う。
 優先順: xlsx 取得 → キャッシュ → 空集合（除外なしで続行・WARNING）。
+取得できても件数がキャッシュの半分に満たない場合は、一部しか読めていない（シート分割・列変更等）
+と見なし、キャッシュを書き換えずに両者の和集合を使う。
 """
 
 import json
@@ -15,6 +17,8 @@ from datetime import date
 from io import BytesIO
 
 import requests
+
+from daily_store import write_json_atomic
 
 # JPX 上場銘柄一覧（xlsx）。ページ: https://www.jpx.co.jp/markets/statistics-equities/misc/01.html
 JPX_XLSX_URL = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx"
@@ -30,6 +34,10 @@ EXCLUDE_KEYWORDS = [
     "出資証券",
     "ベンチャーファンド",
 ]
+
+# 取得した除外コード数がキャッシュのこの割合を下回ったら、取得結果を信用しない。
+# ETF/REIT の銘柄数は日々数件しか動かないので、半減は配布形式の変化を疑う。
+MIN_RATIO_TO_CACHE = 0.5
 
 # ヘッダー検出に失敗した場合の列位置（現行 xlsx: 日付, コード, 銘柄名, 市場・商品区分, ...）
 _FALLBACK_CODE_COL = 1
@@ -117,16 +125,13 @@ def save_cache(codes: set[str], path: str = CACHE_PATH, today: date | None = Non
     existing, _ = load_cache(path)
     if existing == set(codes) and os.path.exists(path):
         return False
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     payload = {
         "source": JPX_XLSX_URL,
         "fetched_at": (today or date.today()).isoformat(),
         "count": len(codes),
         "codes": sorted(codes),
     }
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    write_json_atomic(path, payload, trailing_newline=True)
     return True
 
 
@@ -139,10 +144,17 @@ def get_excluded_codes(
 
     JPX から取得できればキャッシュを更新して返す。取得失敗（例外・空）ならキャッシュを使い、
     キャッシュも無ければ空集合を返して除外なしで続行する（WARNING を出す）。
+    取得件数がキャッシュに比べて極端に少ない時は、キャッシュを残したまま和集合を返す。
     """
     try:
         excluded = fetch()
         if excluded:
+            cached, fetched_at = load_cache(cache_path)
+            if len(excluded) < len(cached) * MIN_RATIO_TO_CACHE:
+                print(f"  WARNING: JPX list yielded only {len(excluded)} excluded codes "
+                      f"(cache has {len(cached)}, fetched {fetched_at}). The file layout may have "
+                      f"changed; keeping the cache. Delete {cache_path} if the drop is genuine.")
+                return cached | excluded
             if save_cache(excluded, cache_path, today=today):
                 print(f"  JPX exclusion cache updated: {cache_path}")
             print(f"  Excluded codes (REIT/ETF/etc.): {len(excluded)} companies")

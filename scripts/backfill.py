@@ -5,6 +5,13 @@ TDnet から再取得して復元する。1日分すべて (00:00〜23:59) を�
 REIT/ETF・非東証銘柄を除外、J-Quants で時価総額を付与して保存する。
 通常運用の main.py と異なり、メール送信・cleanup は行わない。
 
+注意（既存データのある日には使わないこと）:
+  - その日の items を取得結果で丸ごと置き換える。退避済みの PDF リンクや pdf_expired は失われる。
+  - _filter_to_date は PDF ファイル名の日付（登録日）で絞るため、開示日と登録日がずれる開示を
+    取りこぼす。
+  直近 28 日以内の取りこぼしを補うなら、main.py を TARGET_DATE 指定・SEND_EMAIL=0 で再実行する
+  （未記録分だけを追記し、既存の記録には触れない）。
+
 使い方:
   JQUANTS_API_KEY=... python backfill.py 2026-05-11 2026-05-19
   JQUANTS_API_KEY=... python backfill.py 2026-05-15            # 単日
@@ -16,9 +23,9 @@ from datetime import date, timedelta
 
 from main import (
     is_market_open,
+    resolve_market_caps,
     save_daily_json,
     update_manifest,
-    _load_cached_market_caps,
 )
 from tdnet_scraper import fetch_disclosures
 from filter_reit_etf import get_excluded_codes, filter_disclosures as reit_filter
@@ -94,17 +101,9 @@ def backfill_date(target_date: date, docs_dir: str) -> bool:
         print("  Empty after non-TSE filter. Skip.")
         return False
 
-    codes = set(d.code for d in disclosures)
-    market_caps = fetch_market_caps(codes, target_date)
-
     # 取得失敗コードは直近日次キャッシュから補完
-    missing = codes - set(market_caps.keys())
-    if missing:
-        cached = _load_cached_market_caps(data_dir, target_date)
-        filled = {c: cached[c] for c in missing if c in cached}
-        if filled:
-            market_caps.update(filled)
-            print(f"  Filled {len(filled)} market caps from cache")
+    codes = set(d.code for d in disclosures)
+    market_caps = resolve_market_caps(codes, target_date, data_dir, fetch_market_caps)
 
     items = prepare_display_items(disclosures, market_caps)
     save_daily_json(items, target_date, docs_dir)

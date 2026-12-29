@@ -4,7 +4,10 @@ on:
   schedule:
     # 17:05 JST の evening は cron-job.org から workflow_dispatch で起動する（GitHub schedule の数時間遅延を回避）。
     # night は GitHub schedule: 1回目 00:10 JST、予備 05:30 JST。予備は1回目が記録・通知を済ませていれば
-    # 何もしない（メールは増えない）。schedule 実行はすべて night 扱い（main.py が対象日を JST 時刻で決める）。
+    # 何もしない（メールは増えない）。schedule 実行はすべて night 扱いで、対象日は「実行した日の前日(JST)」。
+    # GitHub の schedule は十数時間遅れることがあるため、main.py は GITHUB_EVENT_NAME=schedule なら
+    # 実行時刻に関わらず前日分として処理する。cron を JST の 0 時より前に移す場合は
+    # main.resolve_target_date の前提（schedule は翌日に動く）も見直すこと。
     - cron: "10 15 * * *"
     - cron: "30 20 * * *"
   workflow_dispatch:
@@ -18,7 +21,7 @@ on:
           - evening
           - night
       target_date:
-        description: "Target date YYYY-MM-DD (空欄なら当日。night は JST 17時前なら前日)"
+        description: "Target date YYYY-MM-DD (空欄なら当日。手動の night は JST 17時前なら前日)"
         required: false
         default: ""
         type: string
@@ -47,6 +50,8 @@ jobs:
       NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
       JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
       TZ: Asia/Tokyo
+      # ログを逐次出力する。バッファされたままだと、step が timeout で落ちた時に経過が残らない。
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository

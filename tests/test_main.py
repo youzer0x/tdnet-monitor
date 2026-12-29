@@ -1,9 +1,11 @@
 """main.py の単体テスト。
 
 純粋関数：retention_cutoff / is_market_open / filter_by_time / resolve_target_date /
+          normalize_run_mode / pages_url_for /
           item_key / split_new_records / merge_records / select_notification / apply_notification
 ファイル I/O（tmp_path）：load_daily_data / save_daily_data / save_daily_json /
-          _load_cached_market_caps / cleanup_old_data / update_manifest / export_github_env
+          _load_cached_market_caps / resolve_market_caps / cleanup_old_data / update_manifest /
+          export_github_env
 日付・時刻は固定値で渡す（date.today() / datetime.now() に依存させない）。
 """
 import json
@@ -344,3 +346,111 @@ def test_backup_night_run_resends_when_first_run_saved_but_did_not_notify():
 ])
 def test_gate_warning_prefix_only_on_failure(outcome, expected):
     assert main.gate_warning_prefix(outcome) == expected
+
+
+# ── 対象日の決定（schedule 起動）────────────────────────────
+def test_resolve_target_date_scheduled_night_is_always_previous_day():
+    # 2026-12-16 の実例: 05:30 JST の予備 cron が 18:15 JST まで遅延した。これを「当日の night」と
+    # 見なすと 12-16 を 18 時台に通知済みにしてしまい、以降の開示 23 件がメールから漏れた。
+    for hh, mm in [(0, 10), (5, 30), (16, 21), (17, 0), (18, 15), (20, 58), (23, 59)]:
+        now = datetime(2026, 12, 16, hh, mm, tzinfo=JST)
+        assert main.resolve_target_date("night", now, None, scheduled=True) == date(2026, 12, 15), (hh, mm)
+
+
+def test_resolve_target_date_scheduled_flag_does_not_affect_evening_or_explicit_date():
+    now = datetime(2026, 12, 16, 18, 15, tzinfo=JST)
+    assert main.resolve_target_date("evening", now, None, scheduled=True) == date(2026, 12, 16)
+    assert main.resolve_target_date("night", now, "2026-12-10", scheduled=True) == date(2026, 12, 10)
+
+
+def test_resolve_target_date_blank_or_padded_date_arg():
+    now = datetime(2026, 9, 18, 3, 0, tzinfo=JST)
+    assert main.resolve_target_date("night", now, "   ") == date(2026, 9, 17)         # 空白だけ → 未指定扱い
+    assert main.resolve_target_date("night", now, " 2026-09-10 ") == date(2026, 9, 10)
+    with pytest.raises(ValueError):
+        main.resolve_target_date("night", now, "2026/09/10")                          # 形式違いは黙って流さない
+
+
+def test_delayed_backup_run_no_longer_blocks_that_days_night_mail():
+    # 18:15 JST に動いた遅延 schedule 実行は前日分（処理済み）を見るだけで、当日分には触れない。
+    delayed = datetime(2026, 12, 16, 18, 15, tzinfo=JST)
+    assert main.resolve_target_date("night", delayed, None, scheduled=True) == date(2026, 12, 15)
+    today = _data(["7203"], {"evening": True})            # 当日（12-16）の JSON: evening のみ通知済み
+    # 翌朝の night が当日分を初めて処理する → 夜間の開示はメールで届く
+    real_night = datetime(2026, 12, 17, 7, 36, tzinfo=JST)
+    assert main.resolve_target_date("night", real_night, None, scheduled=True) == date(2026, 12, 16)
+    d = main.select_notification(today, "night", True)
+    assert d.action == "send" and d.mark == {"night": True}
+
+
+# ── 実行モード・Pages URL ───────────────────────────────────
+@pytest.mark.parametrize("value, expected", [
+    ("evening", "evening"), ("night", "night"), (" Night ", "night"),
+    (None, "evening"), ("", "evening"),
+])
+def test_normalize_run_mode(value, expected):
+    assert main.normalize_run_mode(value) == expected
+
+
+def test_normalize_run_mode_rejects_unknown():
+    with pytest.raises(ValueError):
+        main.normalize_run_mode("nite")       # 黙って evening 扱いにしない
+
+
+def test_pages_url_for():
+    assert main.pages_url_for("youzer0x/tdnet-monitor") == "https://youzer0x.github.io/tdnet-monitor/"
+
+
+# ── 時価総額の取得とキャッシュ補完 ──────────────────────────
+def _write_day(data_dir, name, items):
+    data_dir.mkdir(exist_ok=True)
+    (data_dir / name).write_text(json.dumps({"items": items}, ensure_ascii=False), encoding="utf-8")
+
+
+def test_resolve_market_caps_fills_missing_from_recent_days(tmp_path):
+    data_dir = tmp_path / "data"
+    _write_day(data_dir, "2026-07-02.json", [{"code": "6758", "market_cap": 30},
+                                             {"code": "7203", "market_cap": 999}])
+    calls = []
+
+    def _fetch(codes, target):
+        calls.append((set(codes), target))
+        return {"7203": 400000.0}                         # 6758・9999 は取得できず
+
+    out = main.resolve_market_caps({"7203", "6758", "9999"}, date(2026, 7, 3), str(data_dir), _fetch)
+    assert out == {"7203": 400000.0, "6758": 30}          # 取得値を優先、欠けた分だけキャッシュ
+    assert calls == [({"7203", "6758", "9999"}, date(2026, 7, 3))]
+
+
+def test_resolve_market_caps_survives_fetch_exception(tmp_path):
+    data_dir = tmp_path / "data"
+    _write_day(data_dir, "2026-07-02.json", [{"code": "7203", "market_cap": 200}])
+
+    def _boom(codes, target):
+        raise RuntimeError("J-Quants down")
+
+    # 時価総額が取れなくても記録・通知は止めない（キャッシュ分だけで続行）
+    assert main.resolve_market_caps({"7203", "6758"}, date(2026, 7, 3), str(data_dir), _boom) == {"7203": 200}
+
+
+# ── 書き込みの後始末 ────────────────────────────────────────
+def test_save_daily_data_and_manifest_leave_no_temp_files(tmp_path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    main.save_daily_data(str(data_dir / "2026-07-03.json"),
+                         {"date": "2026-07-03", "items": [_rec("7203", 1, "09:00")]})
+    main.update_manifest(str(tmp_path))
+    assert sorted(p.name for p in data_dir.iterdir()) == ["2026-07-03.json", "manifest.json"]
+    assert (data_dir / "manifest.json").read_text(encoding="utf-8") == '{"dates": ["2026-07-03"]}'
+
+
+def test_cleanup_and_manifest_ignore_non_daily_files(tmp_path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    for name in ["2026-06-01.json", "2026-07-03.json", "notes.json", "2026-07-03.json.tmp"]:
+        (data_dir / name).write_text("{}", encoding="utf-8")
+    main.cleanup_old_data(str(tmp_path), date(2026, 7, 1))
+    assert main.update_manifest(str(tmp_path)) == ["2026-07-03"]
+    # 日付でない名前のファイルは保持期間の削除対象にも、日付一覧にも入らない
+    assert sorted(p.name for p in data_dir.iterdir()) == [
+        "2026-07-03.json", "2026-07-03.json.tmp", "manifest.json", "notes.json"]

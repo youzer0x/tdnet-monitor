@@ -94,10 +94,12 @@ git push -u origin main
 ```
 tdnet-monitor/
 ├── .github/workflows/
-│   ├── daily_monitor.yml    # GitHub Actions 定義（2回/日）
+│   ├── daily_monitor.yml    # GitHub Actions 定義（3回/日）
+│   ├── tests.yml            # push 時の pytest・ベンダリング検査
 │   └── mirror_backfill.yml  # 既存PDFをReleasesへ退避する手動ジョブ（一回限り）
 ├── scripts/
 │   ├── main.py              # メイン処理
+│   ├── daily_store.py       # 日次 JSON の列挙・アトミック書き込み・保持日数（共通処理）
 │   ├── tdnet_scraper.py     # TDnet スクレイピング
 │   ├── filter_reit_etf.py   # REIT/ETF 除外
 │   ├── market_cap_jquants.py # 時価総額取得（J-Quants V2、主データソース）※正本は market-scripts-common（ベンダリング・直接編集禁止）
@@ -128,7 +130,8 @@ tdnet-monitor/
 
 - 土日祝日・東証休場日はスキップされます
 - 実行履歴は GitHub の Actions タブで確認できます
-- 記録の単位は TDnet の書類 ID なので、どの実行も重複なく再実行できます。`Run workflow` の `send_email=false` で記録のみのリプレイが可能（対象日は `target_date`。night は JST 17時前の実行なら前日が対象）
+- 記録の単位は TDnet の書類 ID なので、どの実行も重複なく再実行できます。`Run workflow` の `send_email=false` で記録のみのリプレイが可能（対象日は `target_date`。空欄の場合、手動の night は JST 17時前の実行なら前日・17時以降なら当日が対象）
+- schedule 起動の night（00:10 / 05:30）は、何時間遅れて動いても「実行した日の前日」が対象（GitHub の遅延で 17 時を過ぎて動いた回が当日分の night として扱われ、その日の夜間開示が通知・記録から漏れるのを防ぐ）
 - メールの制御: 日次 JSON の `notified`（モード別の通知済みフラグ）と各項目の `pending_notify`（記録済み・未通知）。「未通知の項目がある」かつ「そのモードで未通知」の時だけ送るため、予備実行・手動再実行・遅れて見つかった追加分でメールは増えない
 
 ---
@@ -154,7 +157,7 @@ tdnet-monitor/
 - **時価総額**: J-Quants V2 API `equities/valuation` の `MktCap`（百万円→億円換算。当日終値 × **自己株式を控除した株式数**、分割・併合対応済。発行済株式数ベースより自己株式分だけ小さい）。Light プラン以上が必要。MktCap が無い新規上場銘柄（最初の決算短信前）は Yahoo Finance JP からフォールバック取得。共有スクリプト v2.0.0 導入（2026-09-24）より前に保存された日次 JSON は旧方式（`ShOutFY` × `AdjC`・分割補正、自己株式込み）の値のまま
 - **休場日判定**: `jpholiday`（祝日）+ 土日 + 年末年始（12/31〜1/3）
 - **データ保持**: 開示日から **90日間のローリング保持**。91日以上経過した分は日次 JSON も Release 上の PDF も自動削除する（配信元 TDnet も約30日で消すため復元不可）。削除は毎営業日の実行で `cleanup_old_data`（JSON）と `pdf_archive.cleanup_expired_assets`（Release アセット）が同一 cutoff で実施。基準は実行日（JST）
-- **PDF退避**: 配信元(TDnet `release.tdnet.info`)は PDF を約1か月しか保持しないため、毎回の実行で PDF を **GitHub Releases**（**1営業日=1リリース**、タグ `pdf-YYYYMMDD`、アセット名 `{TDnet ID}.pdf`）へ退避し、JSON のリンクを恒久URL（`https://github.com/<owner>/<repo>/releases/download/pdf-YYYYMMDD/<ID>.pdf`）へ書き換える。GitHub の上限は1リリース1000アセットのため、決算ピーク日（1日1000件超）は超過分を追加パート `pdf-YYYYMMDD-2`, `-3` … へ自動振り分け（1リリース900件未満）。退避は `gh` CLI で行い、Actions では `GH_TOKEN`(=`github.token`)、ローカルでは `gh auth login` 済みであることが必要。冪等（退避済みは再取得しない）。GitHub 側の一時障害（5xx・レート制限）は待って再試行し、それでも残った分は以後の実行が直近10日分の JSON を見直して再退避する。第三者アーカイブには依存しない
+- **PDF退避**: 配信元(TDnet `release.tdnet.info`)は PDF を約1か月しか保持しないため、毎回の実行で PDF を **GitHub Releases**（**1営業日=1リリース**、タグ `pdf-YYYYMMDD`、アセット名 `{TDnet ID}.pdf`）へ退避し、JSON のリンクを恒久URL（`https://github.com/<owner>/<repo>/releases/download/pdf-YYYYMMDD/<ID>.pdf`）へ書き換える。GitHub の上限は1リリース1000アセットのため、決算ピーク日（1日1000件超）は超過分を追加パート `pdf-YYYYMMDD-2`, `-3` … へ自動振り分け（1リリース900件未満）。退避は `gh` CLI で行い、Actions では `GH_TOKEN`(=`github.token`)、ローカルでは `gh auth login` 済みであることが必要。冪等（退避済みは再取得しない）。GitHub 側の一時障害（5xx・レート制限）は待って再試行し、再試行を使い切ったらその回の退避は打ち切って通知へ進む。残った分は以後の実行が直近10日分の JSON を見直して再退避する。第三者アーカイブには依存しない
 
 ### 既存分の一括退避（一回限り）
 

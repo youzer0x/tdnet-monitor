@@ -121,3 +121,31 @@ def test_filter_disclosures_empty_exclusion_keeps_all():
 
 def test_filter_disclosures_empty_input():
     assert f.filter_disclosures([], {"1234"}) == []
+
+
+# ── 取得件数の急減（配布形式の変化）─────────────────────────
+def test_get_excluded_codes_keeps_cache_when_fetch_shrinks_sharply(tmp_path):
+    path = tmp_path / "jpx_excluded.json"
+    cached = {f"13{i:02d}" for i in range(10)}
+    f.save_cache(cached, str(path), today=date(2026, 9, 1))
+
+    # 10 件 → 3 件。一部しか読めていないと見なし、キャッシュは書き換えずに和集合で除外する
+    out = f.get_excluded_codes(str(path), fetch=lambda: {"1300", "1301", "9999"}, today=date(2026, 9, 18))
+    assert out == cached | {"9999"}
+    assert f.load_cache(str(path)) == (cached, "2026-09-01")
+
+
+def test_get_excluded_codes_accepts_normal_fluctuation(tmp_path):
+    path = tmp_path / "jpx_excluded.json"
+    f.save_cache({f"13{i:02d}" for i in range(10)}, str(path), today=date(2026, 9, 1))
+
+    fresh = {f"13{i:02d}" for i in range(5)}             # ちょうど半分までは通常の増減として受け入れる
+    assert f.get_excluded_codes(str(path), fetch=lambda: fresh, today=date(2026, 9, 18)) == fresh
+    assert f.load_cache(str(path)) == (fresh, "2026-09-18")
+
+
+def test_save_cache_leaves_no_temp_file(tmp_path):
+    path = tmp_path / "cache" / "jpx_excluded.json"
+    f.save_cache({"1326"}, str(path), today=date(2026, 9, 18))
+    assert [p.name for p in path.parent.iterdir()] == ["jpx_excluded.json"]
+    assert path.read_text(encoding="utf-8").endswith("]\n}\n")   # 末尾改行つきの従来形式

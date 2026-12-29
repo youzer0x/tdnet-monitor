@@ -15,9 +15,9 @@ GitHub Releases へ退避してリンクを恒久URLへ書き換える一回限�
 
 import os
 import sys
-import glob
 
-from pdf_archive import mirror_json_file, gh_available, repo_slug
+from daily_store import iter_daily_files
+from pdf_archive import mirror_json_file, gh_available, repo_slug, reset_gh_state
 from main import update_manifest
 from html_generator import generate_pages_html
 
@@ -29,10 +29,7 @@ def main():
 
     docs_dir = os.path.join(os.path.dirname(__file__), "..", "docs")
     data_dir = os.path.join(docs_dir, "data")
-    files = sorted(
-        f for f in glob.glob(os.path.join(data_dir, "*.json"))
-        if os.path.basename(f) != "manifest.json"
-    )  # 昇順 = 古い日付（期限切れが近い）から
+    files = [fp for _d, fp in iter_daily_files(data_dir)]  # 昇順 = 古い日付（期限切れが近い）から
 
     repo = repo_slug()
     print(f"Repo: {repo}")
@@ -42,6 +39,7 @@ def main():
     for fp in files:
         name = os.path.basename(fp)[:-5]
         print(f"== {name} ==")
+        reset_gh_state()  # 数時間かかる一括処理なので、GitHub の一時障害の判断は日ごとに仕切り直す
         st = mirror_json_file(fp, repo=repo)
         print(f"   {st}")
         for k, v in st.items():

@@ -2,6 +2,8 @@
 import re
 from datetime import date
 
+import daily_store
+import pdf_archive
 from html_generator import (
     _format_market_cap, prepare_display_items, generate_email_html, DisplayItem,
     generate_pages_html,
@@ -86,3 +88,48 @@ def test_generate_pages_html_keeps_core_elements():
     html = generate_pages_html(["2026-07-03"])
     assert 'id="dateSelect"' in html
     assert "data/manifest.json" in html
+
+
+# ── メール本文のエスケープ ──────────────────────────────────
+def test_generate_email_html_escapes_text_and_attributes():
+    item = DisplayItem(code="7203", company_name="AT&T <Japan>", market_cap=100, time="09:00",
+                       title='M&A に関する<重要>なお知らせ "速報"',
+                       pdf_url="https://x/a.pdf?x=1&y=2")
+    html = generate_email_html([item], date(2026, 7, 3), "https://example.github.io/x/?a=1&b=2")
+    assert "M&amp;A に関する&lt;重要&gt;なお知らせ &quot;速報&quot;" in html
+    assert "AT&amp;T &lt;Japan&gt;" in html
+    assert 'href="https://x/a.pdf?x=1&amp;y=2"' in html
+    assert 'href="https://example.github.io/x/?a=1&amp;b=2"' in html
+    # 生の文字列がタグとして混入していない
+    assert "<重要>" not in html and "<Japan>" not in html
+
+
+def test_generate_email_html_without_pdf_url_has_no_link():
+    item = DisplayItem(code="7203", company_name="トヨタ", market_cap=0, time="09:00",
+                       title="リンクなし", pdf_url="")
+    html = generate_email_html([item], date(2026, 7, 3), "https://x/")
+    assert "リンクなし" in html and "<a href=\"\"" not in html
+    assert "—" in html                                   # 時価総額なしの表示
+
+
+# ── generate_pages_html（定数の一致・読み込み手順）────────────
+def test_generate_pages_html_footer_uses_retention_days():
+    html = generate_pages_html([])
+    assert f"直近{daily_store.RETAIN_DAYS}日分を保持" in html
+    assert "__RETAIN_DAYS__" not in html
+
+
+def test_generate_pages_html_tdnet_base_matches_python_side():
+    # ページ側の JS とサーバ側（pdf_archive）で原本 URL の組み立てが一致すること
+    assert f"const TDNET_PDF_BASE = '{pdf_archive.TDNET_PDF_BASE}';" in generate_pages_html([])
+
+
+def test_generate_pages_html_resets_filter_before_rendering_new_date():
+    html = generate_pages_html([])
+    body = html[html.index("async function loadDate"):html.index("function setSortMode")]
+    clear = body.index("document.getElementById('filterInput').value = ''")
+    render = body.index("applyFilterAndSort()")
+    # 入力欄を空にしてから絞り込む（逆順だと、表だけ前の日付の条件で絞られたままになる）
+    assert clear < render
+    # 読み込み中に別の日付が選ばれたら、古い応答では描画しない
+    assert "if (seq !== loadSeq) return;" in body

@@ -2,6 +2,9 @@
 
 from datetime import date
 from dataclasses import dataclass
+from html import escape
+
+from daily_store import RETAIN_DAYS
 
 
 @dataclass
@@ -23,6 +26,15 @@ def _format_market_cap(value: float) -> str:
         return f"{value:,.0f}億円"
     else:
         return f"{value:.1f}億円"
+
+
+def _esc(value) -> str:
+    """HTML の本文・属性値に埋め込む文字列をエスケープする。
+
+    開示タイトルや会社名には `&`（M&A、S&P）や `<` `>` が含まれることがあり、そのまま
+    埋め込むとメールの表示が崩れる（`<` 以降がタグとして飲み込まれる）。
+    """
+    return escape(str(value), quote=True)
 
 
 def prepare_display_items(
@@ -56,28 +68,30 @@ def _email_table_html(items: list[DisplayItem], max_items: int | None = None) ->
     rows = []
     for item in display:
         mcap_str = _format_market_cap(item.market_cap) if item.market_cap > 0 else "—"
+        code, company, time_str, title = (_esc(item.code), _esc(item.company_name),
+                                          _esc(item.time), _esc(item.title))
         title_html = (
-            f'<a href="{item.pdf_url}" target="_blank" '
-            f'style="color:#1a73e8;text-decoration:none;">{item.title}</a>'
-            if item.pdf_url else item.title
+            f'<a href="{_esc(item.pdf_url)}" target="_blank" '
+            f'style="color:#1a73e8;text-decoration:none;">{title}</a>'
+            if item.pdf_url else title
         )
         # PC版: 通常のテーブル行
         rows.append(f"""<tr class="pc-row">
-          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;font-family:monospace;white-space:nowrap;">{item.code}</td>
-          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;white-space:nowrap;">{item.company_name}</td>
+          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;font-family:monospace;white-space:nowrap;">{code}</td>
+          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;white-space:nowrap;">{company}</td>
           <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;text-align:right;white-space:nowrap;">{mcap_str}</td>
-          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;font-family:monospace;white-space:nowrap;">{item.time}</td>
+          <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;font-family:monospace;white-space:nowrap;">{time_str}</td>
           <td style="padding:6px 10px;border-bottom:1px solid #e0e0e0;">{title_html}</td>
         </tr>""")
         # スマホ版: カード型（1行に4項目 + 中央スペーサー + 2行目に開示内容）
         rows.append(f"""<tr class="sp-card">
           <td colspan="5" style="padding:0;border-bottom:1px solid #e8e8e8;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td style="padding:10px 2px 2px 8px;font-family:monospace;font-size:12px;color:#555;white-space:nowrap;">{item.code}</td>
-              <td style="padding:10px 2px 2px 4px;font-size:12px;font-weight:600;white-space:nowrap;">{item.company_name}</td>
+              <td style="padding:10px 2px 2px 8px;font-family:monospace;font-size:12px;color:#555;white-space:nowrap;">{code}</td>
+              <td style="padding:10px 2px 2px 4px;font-size:12px;font-weight:600;white-space:nowrap;">{company}</td>
               <td style="padding:0;width:100%;"></td>
               <td style="padding:10px 2px 2px 2px;font-size:11px;color:#888;text-align:right;white-space:nowrap;">{mcap_str}</td>
-              <td style="padding:10px 8px 2px 4px;font-family:monospace;font-size:11px;color:#888;text-align:right;white-space:nowrap;">{item.time}</td>
+              <td style="padding:10px 8px 2px 4px;font-family:monospace;font-size:11px;color:#888;text-align:right;white-space:nowrap;">{time_str}</td>
             </tr><tr>
               <td colspan="5" style="padding:2px 8px 10px;font-size:13px;line-height:1.5;">{title_html}</td>
             </tr></table>
@@ -99,7 +113,8 @@ def generate_email_html(
     company_count = len(set(item.code for item in items))
     table_rows = _email_table_html(items, max_items=max_items)
     truncated = max_items is not None and total_count > max_items
-    subtitle = f"{date_str}{subject_suffix}｜{company_count}社・{total_count}件"
+    subtitle = _esc(f"{date_str}{subject_suffix}｜{company_count}社・{total_count}件")
+    pages_url = _esc(pages_url)
 
     return f"""<!DOCTYPE html>
 <html>
@@ -160,9 +175,15 @@ def generate_email_html(
 
 
 def generate_pages_html(available_dates: list[str]) -> str:
-    """GitHub Pages 用の日付選択式 HTML を生成する"""
+    """GitHub Pages 用の日付選択式 HTML を生成する。
 
-    return """<!DOCTYPE html>
+    日付一覧はページ側が data/manifest.json から読むため、available_dates は使わない
+    （呼び出し側の互換のために残している）。
+    """
+    return _PAGES_TEMPLATE.replace("__RETAIN_DAYS__", str(RETAIN_DAYS))
+
+
+_PAGES_TEMPLATE = """<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
@@ -537,7 +558,7 @@ def generate_pages_html(available_dates: list[str]) -> str:
 </div>
 
 <div class="footer">
-  TDnet 適時開示モニター｜GitHub Actions 自動生成｜直近90日分を保持
+  TDnet 適時開示モニター｜GitHub Actions 自動生成｜直近__RETAIN_DAYS__日分を保持
 </div>
 
 <script>
@@ -550,6 +571,7 @@ const TDNET_PDF_BASE = 'https://www.release.tdnet.info/inbs/';
 let filteredItems = [];
 let visitedUrls = {};
 let sortMode = 'mcap'; // 'mcap' or 'time'
+let loadSeq = 0; // 日付の読み込み要求の通し番号（古い応答で新しい表示を上書きしない）
 
 // 既読状態の保存・復元
 function loadVisited() {
@@ -576,6 +598,7 @@ loadVisited();
 async function init() {
   try {
     const resp = await fetch('data/manifest.json?' + Date.now());
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const manifest = await resp.json();
     const select = document.getElementById('dateSelect');
     select.innerHTML = '';
@@ -606,15 +629,22 @@ async function init() {
 
 async function loadDate(dateStr) {
   if (!dateStr) return;
+  const seq = ++loadSeq;
   const tableArea = document.getElementById('tableArea');
   tableArea.innerHTML = '<div class="loading"><div class="spinner"></div><br>データを読み込んでいます...</div>';
 
   try {
     const resp = await fetch('data/' + dateStr + '.json?' + Date.now());
-    currentData = await resp.json();
-    applyFilterAndSort();
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    if (seq !== loadSeq) return; // 読み込み中に別の日付が選ばれた
+    currentData = data;
+    // 絞り込みは日付ごとにリセットする。入力欄を先に空にしないと、表だけ前の条件で絞られたままになる。
     document.getElementById('filterInput').value = '';
+    applyFilterAndSort();
   } catch (e) {
+    if (seq !== loadSeq) return;
+    currentData = null;
     tableArea.innerHTML = '<div class="empty">この日付のデータを読み込めませんでした。</div>';
     document.getElementById('summaryArea').innerHTML = '';
   }
@@ -652,7 +682,8 @@ function applyFilterAndSort() {
     });
   } else {
     filteredItems.sort((a, b) => {
-      if (b.market_cap !== a.market_cap) return b.market_cap - a.market_cap;
+      const am = a.market_cap || 0, bm = b.market_cap || 0;
+      if (bm !== am) return bm - am;
       if (a.code < b.code) return -1;
       if (a.code > b.code) return 1;
       if (a.time < b.time) return -1;
@@ -763,10 +794,10 @@ function renderPaginationAndTable() {
       titleHtml = escapeHtml(item.title);
     }
     tblHtml += '<tr>' +
-      '<td class="code-cell">' + item.code + '</td>' +
+      '<td class="code-cell">' + escapeHtml(item.code) + '</td>' +
       '<td class="company-cell">' + escapeHtml(item.company_name) + '</td>' +
       '<td class="mcap-cell">' + mcap + '</td>' +
-      '<td class="time-cell">' + item.time + '</td>' +
+      '<td class="time-cell">' + escapeHtml(item.time) + '</td>' +
       '<td class="title-cell">' + titleHtml + '</td>' +
       '</tr>';
   });

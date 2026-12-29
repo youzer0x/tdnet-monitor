@@ -386,6 +386,7 @@ const TDNET_PDF_BASE = 'https://www.release.tdnet.info/inbs/';
 let filteredItems = [];
 let visitedUrls = {};
 let sortMode = 'mcap'; // 'mcap' or 'time'
+let loadSeq = 0; // 日付の読み込み要求の通し番号（古い応答で新しい表示を上書きしない）
 
 // 既読状態の保存・復元
 function loadVisited() {
@@ -412,6 +413,7 @@ loadVisited();
 async function init() {
   try {
     const resp = await fetch('data/manifest.json?' + Date.now());
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const manifest = await resp.json();
     const select = document.getElementById('dateSelect');
     select.innerHTML = '';
@@ -442,15 +444,22 @@ async function init() {
 
 async function loadDate(dateStr) {
   if (!dateStr) return;
+  const seq = ++loadSeq;
   const tableArea = document.getElementById('tableArea');
   tableArea.innerHTML = '<div class="loading"><div class="spinner"></div><br>データを読み込んでいます...</div>';
 
   try {
     const resp = await fetch('data/' + dateStr + '.json?' + Date.now());
-    currentData = await resp.json();
-    applyFilterAndSort();
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    if (seq !== loadSeq) return; // 読み込み中に別の日付が選ばれた
+    currentData = data;
+    // 絞り込みは日付ごとにリセットする。入力欄を先に空にしないと、表だけ前の条件で絞られたままになる。
     document.getElementById('filterInput').value = '';
+    applyFilterAndSort();
   } catch (e) {
+    if (seq !== loadSeq) return;
+    currentData = null;
     tableArea.innerHTML = '<div class="empty">この日付のデータを読み込めませんでした。</div>';
     document.getElementById('summaryArea').innerHTML = '';
   }
@@ -488,7 +497,8 @@ function applyFilterAndSort() {
     });
   } else {
     filteredItems.sort((a, b) => {
-      if (b.market_cap !== a.market_cap) return b.market_cap - a.market_cap;
+      const am = a.market_cap || 0, bm = b.market_cap || 0;
+      if (bm !== am) return bm - am;
       if (a.code < b.code) return -1;
       if (a.code > b.code) return 1;
       if (a.time < b.time) return -1;
@@ -599,10 +609,10 @@ function renderPaginationAndTable() {
       titleHtml = escapeHtml(item.title);
     }
     tblHtml += '<tr>' +
-      '<td class="code-cell">' + item.code + '</td>' +
+      '<td class="code-cell">' + escapeHtml(item.code) + '</td>' +
       '<td class="company-cell">' + escapeHtml(item.company_name) + '</td>' +
       '<td class="mcap-cell">' + mcap + '</td>' +
-      '<td class="time-cell">' + item.time + '</td>' +
+      '<td class="time-cell">' + escapeHtml(item.time) + '</td>' +
       '<td class="title-cell">' + titleHtml + '</td>' +
       '</tr>';
   });

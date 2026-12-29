@@ -11,29 +11,32 @@
 `pending_notify`（記録済み・未通知）で制御し、「未通知の開示がある」かつ「そのモードでまだ
 通知していない」時だけ送る（予備実行・手動再実行・遅れて見つかった追加分ではメールが増えない）。
 補完時の深夜メールは上位30件に絞り、件名で知らせる。
+
+night の対象日: schedule 起動（00:10 / 05:30 JST の cron）は何時間遅れて動いても「前日分」。
+手動起動（workflow_dispatch）の night は JST 17 時前なら前日分、17 時以降なら当日分。
 """
 
 import os
 import json
-import glob
 from datetime import date, datetime, timedelta, timezone
 from typing import NamedTuple
 
 import jpholiday
 
+from daily_store import (
+    MANIFEST_NAME, RETAIN_DAYS, daily_json_path, iter_daily_files, write_json_atomic,
+)
 from html_generator import DisplayItem
 from pdf_archive import pdf_id, TDNET_PDF_BASE
 
 
 JST = timezone(timedelta(hours=9))   # 固定オフセット（tzdata 非依存）
 
-# 日次データの保持期間（ローリング）。開示日から RETAIN_DAYS 日以内のものだけを
-# GitHub 上で管理し、それより古い日次 JSON と Release 上の PDF は削除する。
-# 配信元 TDnet は PDF を約30日で消すため、ここで消した分は復元不可。
-RETAIN_DAYS = 90
+RUN_MODES = ("evening", "night")
 
-# night の対象日: JST でこの時刻より前に動いた実行は「前日分」（GitHub schedule は 23:59 JST の
-# cron でも数時間遅れて翌日未明に動く。遅延ゼロで 23:59 に動いた場合は当日）。
+# 手動起動（workflow_dispatch）の night の対象日: JST でこの時刻より前に動いた実行は「前日分」、
+# 以降は「当日分」（当日の夜に手で night を回すケース）。schedule 起動には使わない
+# （resolve_target_date 参照）。
 NIGHT_ROLLBACK_HOUR = 17
 
 # TARGET_DATE 手動指定でこれより古い日は TDnet 一覧が複数日分を返すため取得しない（保守処理のみ）。
@@ -53,14 +56,39 @@ def retention_cutoff(today: date | None = None) -> date:
     return (today or date.today()) - timedelta(days=RETAIN_DAYS)
 
 
-def resolve_target_date(run_mode: str, now_jst: datetime, date_arg: str | None) -> date:
-    """対象日を決める。TARGET_DATE 指定が最優先。night は JST 17 時前なら前日、以降は当日。"""
+def normalize_run_mode(value: str | None) -> str:
+    """RUN_MODE を検証する。未設定・空は evening。未知の値は例外（黙って evening 扱いにしない）。"""
+    mode = (value or "").strip().lower() or "evening"
+    if mode not in RUN_MODES:
+        raise ValueError(f"RUN_MODE must be one of {RUN_MODES}, got {value!r}")
+    return mode
+
+
+def resolve_target_date(run_mode: str, now_jst: datetime, date_arg: str | None,
+                        scheduled: bool = False) -> date:
+    """対象日を決める。TARGET_DATE 指定が最優先。
+
+    night:
+      - schedule 起動（scheduled=True）は常に前日。cron は 00:10 / 05:30 JST で、GitHub の遅延は
+        十数時間に及ぶことがある。17 時を過ぎて動いた遅延実行を「当日の night」と見なすと、その日の
+        night を 18 時台に通知済みにしてしまい、以降の開示がメールにも（翌日の実行も同様に遅れると）
+        記録にも残らない。
+      - 手動起動は JST 17 時前なら前日、以降は当日。
+    evening は常に当日。
+    """
+    date_arg = (date_arg or "").strip()
     if date_arg:
         return datetime.strptime(date_arg, "%Y-%m-%d").date()
     today = now_jst.date()
-    if run_mode == "night" and now_jst.hour < NIGHT_ROLLBACK_HOUR:
+    if run_mode == "night" and (scheduled or now_jst.hour < NIGHT_ROLLBACK_HOUR):
         return today - timedelta(days=1)
     return today
+
+
+def pages_url_for(slug: str) -> str:
+    """owner/repo から GitHub Pages の URL を組み立てる。"""
+    owner, _, repo = slug.partition("/")
+    return f"https://{owner}.github.io/{repo}/"
 
 
 def export_github_env(name: str, value: str) -> None:
@@ -164,9 +192,7 @@ def save_daily_data(json_path: str, data: dict) -> None:
     for k, v in data.items():
         if k not in out:
             out[k] = v
-    os.makedirs(os.path.dirname(os.path.abspath(json_path)), exist_ok=True)
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
+    write_json_atomic(json_path, out)
 
 
 def load_existing_json(json_path: str) -> list[dict]:
@@ -226,9 +252,7 @@ def save_daily_json(items: list, target_date: date, docs_dir: str) -> None:
 
     既存ファイルの top-level キー（tdnet_available, notified 等）は保持する。
     """
-    data_dir = os.path.join(docs_dir, "data")
-    os.makedirs(data_dir, exist_ok=True)
-    json_path = os.path.join(data_dir, f"{target_date.isoformat()}.json")
+    json_path = daily_json_path(os.path.join(docs_dir, "data"), target_date)
     data = load_daily_data(json_path, target_date)
     data["items"] = [record_from_item(it) for it in items]
     save_daily_data(json_path, data)
@@ -242,16 +266,7 @@ def _load_cached_market_caps(data_dir: str, target_date: date, max_days: int = 3
     時価総額取得失敗時のフォールバック用。
     """
     cache: dict[str, float] = {}
-    if not os.path.exists(data_dir):
-        return cache
-    for json_file in sorted(glob.glob(os.path.join(data_dir, "*.json")), reverse=True):
-        fname = os.path.basename(json_file)
-        if fname == "manifest.json":
-            continue
-        try:
-            file_date = date.fromisoformat(fname.replace(".json", ""))
-        except ValueError:
-            continue
+    for file_date, json_file in iter_daily_files(data_dir, newest_first=True):
         if file_date >= target_date:
             continue
         if (target_date - file_date).days > max_days:
@@ -269,23 +284,35 @@ def _load_cached_market_caps(data_dir: str, target_date: date, max_days: int = 3
     return cache
 
 
+def resolve_market_caps(codes: set[str], target_date: date, data_dir: str, fetch) -> dict[str, float]:
+    """codes の時価総額（億円）を fetch(codes, target_date) で取得し、取れなかった分は
+    直近の日次 JSON の値で補う。
+
+    時価総額は付加情報なので、取得側が例外を出しても記録・通知は止めない（空として続行）。
+    """
+    try:
+        market_caps = dict(fetch(codes, target_date))
+    except Exception as e:
+        print(f"  !!! Market cap fetch failed (continuing without): {type(e).__name__}: {e}")
+        market_caps = {}
+    missing = set(codes) - set(market_caps)
+    if missing:
+        cached = _load_cached_market_caps(data_dir, target_date)
+        filled = {c: cached[c] for c in missing if c in cached}
+        if filled:
+            market_caps.update(filled)
+            print(f"  Filled {len(filled)} market caps from cache "
+                  f"(still missing: {len(missing) - len(filled)})")
+    return market_caps
+
+
 def cleanup_old_data(docs_dir: str, start_date: date) -> None:
     """start_date より前の日付の JSON を削除する（ローリング保持）"""
-    data_dir = os.path.join(docs_dir, "data")
-    if not os.path.exists(data_dir):
-        return
     removed = 0
-    for json_file in glob.glob(os.path.join(data_dir, "*.json")):
-        fname = os.path.basename(json_file)
-        if fname == "manifest.json":
-            continue
-        try:
-            file_date = date.fromisoformat(fname.replace(".json", ""))
-            if file_date < start_date:
-                os.remove(json_file)
-                removed += 1
-        except ValueError:
-            pass
+    for file_date, json_file in iter_daily_files(os.path.join(docs_dir, "data")):
+        if file_date < start_date:
+            os.remove(json_file)
+            removed += 1
     if removed:
         print(f"  Cleaned up {removed} JSON files older than {start_date}")
 
@@ -293,19 +320,8 @@ def cleanup_old_data(docs_dir: str, start_date: date) -> None:
 def update_manifest(docs_dir: str) -> list[str]:
     """利用可能な日付一覧を manifest.json に書き出す"""
     data_dir = os.path.join(docs_dir, "data")
-    dates = []
-    for json_file in sorted(glob.glob(os.path.join(data_dir, "*.json")), reverse=True):
-        fname = os.path.basename(json_file)
-        if fname == "manifest.json":
-            continue
-        try:
-            d = date.fromisoformat(fname.replace(".json", ""))
-            dates.append(d.isoformat())
-        except ValueError:
-            pass
-    manifest_path = os.path.join(data_dir, "manifest.json")
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump({"dates": dates}, f, ensure_ascii=False)
+    dates = [d.isoformat() for d, _ in iter_daily_files(data_dir, newest_first=True)]
+    write_json_atomic(os.path.join(data_dir, MANIFEST_NAME), {"dates": dates}, indent=None)
     print(f"  Manifest updated: {len(dates)} dates available")
     return dates
 
@@ -364,21 +380,24 @@ def gate_warning_prefix(outcome: str | None) -> str:
 
 # ── メイン ──────────────────────────────────────────────────
 
-def main():
+def main(now_jst: datetime | None = None):
+    """日次処理の本体。now_jst はテスト用の時刻注入（省略時は現在時刻）。"""
     print("=" * 60)
     print("TDnet 適時開示モニター")
     print("=" * 60)
 
-    now_jst = datetime.now(JST)
-    run_mode = os.environ.get("RUN_MODE", "evening")
+    now_jst = now_jst or datetime.now(JST)
+    run_mode = normalize_run_mode(os.environ.get("RUN_MODE"))
     send_email = os.environ.get("SEND_EMAIL", "1") != "0"
     archive_pdfs = os.environ.get("ARCHIVE_PDFS", "1") != "0"
     date_arg = os.environ.get("TARGET_DATE") or None
-    target_date = resolve_target_date(run_mode, now_jst, date_arg)
+    # GitHub Actions が設定する起動種別。schedule 起動の night は時刻に関わらず前日分。
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    target_date = resolve_target_date(run_mode, now_jst, date_arg, scheduled=scheduled)
     export_github_env("TARGET_DATE_RESOLVED", target_date.isoformat())
 
     print(f"\nnow (JST): {now_jst:%Y-%m-%d %H:%M}  mode={run_mode}  target={target_date}"
-          f"  send_email={send_email}  archive={archive_pdfs}")
+          f"  scheduled={scheduled}  send_email={send_email}  archive={archive_pdfs}")
 
     if not is_market_open(target_date):
         print("Market is closed. Skipping.")
@@ -387,7 +406,7 @@ def main():
     docs_dir = os.environ.get("DOCS_DIR") or DOCS_DIR_DEFAULT
     data_dir = os.path.join(docs_dir, "data")
     os.makedirs(data_dir, exist_ok=True)
-    json_path = os.path.join(data_dir, f"{target_date.isoformat()}.json")
+    json_path = daily_json_path(data_dir, target_date)
     data = load_daily_data(json_path, target_date)
     print(f"  Existing records: {len(data['items'])}  notified={data.get('notified')}")
 
@@ -432,16 +451,8 @@ def main():
     new = split_new_records(data["items"], [disclosure_to_record(d) for d in disclosures])
     print(f"  New records: {len(new)} (fetched {len(disclosures)}, existing {len(data['items'])})")
     if new:
-        codes = {r["code"] for r in new}
-        market_caps = fetch_market_caps(codes, target_date)
-        missing = codes - set(market_caps.keys())
-        if missing:
-            cached = _load_cached_market_caps(data_dir, target_date)
-            filled = {c: cached[c] for c in missing if c in cached}
-            if filled:
-                market_caps.update(filled)
-                print(f"  Filled {len(filled)} market caps from cache "
-                      f"(still missing: {len(missing) - len(filled)})")
+        market_caps = resolve_market_caps({r["code"] for r in new}, target_date, data_dir,
+                                          fetch_market_caps)
         for r in new:
             r["market_cap"] = market_caps.get(r["code"], 0)
             r["pending_notify"] = True
@@ -492,9 +503,8 @@ def main():
     # ── [5/6] GitHub Pages
     print(f"\n[5/6] Generating GitHub Pages HTML...")
     from html_generator import generate_pages_html, generate_email_html
-    github_user = os.environ.get("GITHUB_REPOSITORY_OWNER", "user")
-    repo_name = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1] or "tdnet-monitor"
-    pages_url = f"https://{github_user}.github.io/{repo_name}/"
+    from pdf_archive import repo_slug
+    pages_url = pages_url_for(repo_slug())
 
     pages_path = os.path.join(docs_dir, "index.html")
     with open(pages_path, "w", encoding="utf-8") as f:
