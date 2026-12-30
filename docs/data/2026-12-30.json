@@ -1,8 +1,16 @@
 {
   "date": "2026-12-30",
-  "company_count": 32,
-  "total_count": 33,
+  "company_count": 34,
+  "total_count": 35,
   "items": [
+    {
+      "code": "8316",
+      "company_name": "三井住友",
+      "market_cap": 227289.01,
+      "time": "19:15",
+      "title": "YES BANK Limited株式の追加取得および三井住友銀行のインド拠点との合併を通じた連結子会社化について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261224502804.pdf"
+    },
     {
       "code": "6178",
       "company_name": "日本郵政",
@@ -34,6 +42,14 @@
       "time": "15:30",
       "title": "田辺ファーマ株式会社からの田辺ファーマファクトリー株式会社の株式の取得完了（完全子会社化）に関するお知らせ",
       "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505010.pdf"
+    },
+    {
+      "code": "673A",
+      "company_name": "Ｇ－ＮＯＴＡ",
+      "market_cap": 858.9,
+      "time": "17:30",
+      "title": "第三者割当増資の結果に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505062.pdf"
     },
     {
       "code": "7711",
@@ -269,7 +285,8 @@
     }
   ],
   "notified": {
-    "evening": true
+    "evening": true,
+    "night": true
   },
   "tdnet_available": true
 }
