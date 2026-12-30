@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-30",
+  "company_count": 32,
+  "total_count": 33,
+  "items": [
+    {
+      "code": "6178",
+      "company_name": "日本郵政",
+      "market_cap": 63371.67,
+      "time": "17:00",
+      "title": "有価証券評価損の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504996.pdf"
+    },
+    {
+      "code": "7261",
+      "company_name": "マツダ",
+      "market_cap": 6866.11,
+      "time": "17:00",
+      "title": "当社システムへの不正アクセスによる個人情報漏えいの可能性に関するお詫びとお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505055.pdf"
+    },
+    {
+      "code": "3350",
+      "company_name": "メタプラネット",
+      "market_cap": 2032.74,
+      "time": "12:30",
+      "title": "臨時株主総会の決議結果に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504999.pdf"
+    },
+    {
+      "code": "4553",
+      "company_name": "東和薬品",
+      "market_cap": 1631.94,
+      "time": "15:30",
+      "title": "田辺ファーマ株式会社からの田辺ファーマファクトリー株式会社の株式の取得完了（完全子会社化）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505010.pdf"
+    },
+    {
+      "code": "7711",
+      "company_name": "助川電気",
+      "market_cap": 242.65,
+      "time": "15:00",
+      "title": "投資単位の引下げに関する考え方及び方針等について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504890.pdf"
+    },
+    {
+      "code": "6184",
+      "company_name": "鎌倉新書",
+      "market_cap": 236.05,
+      "time": "16:30",
+      "title": "当社子会社への不正アクセスによる個人情報漏えいのおそれに関するお詫びとお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505050.pdf"
+    },
+    {
+      "code": "5532",
+      "company_name": "Ｇ－リアルゲイト",
+      "market_cap": 216.83,
+      "time": "15:30",
+      "title": "譲渡制限付株式としての新株式発行に係る発行価額等の確定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504989.pdf"
+    },
+    {
+      "code": "4053",
+      "company_name": "サンアスタリスク",
+      "market_cap": 214.33,
+      "time": "16:30",
+      "title": "当社株式の監理銘柄（審査中）指定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505060.pdf"
+    },
+    {
+      "code": "6533",
+      "company_name": "オーケストラＨＤ",
+      "market_cap": 168.24,
+      "time": "16:15",
+      "title": "当社株式の監理銘柄（審査中）指定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505038.pdf"
+    },
+    {
+      "code": "4420",
+      "company_name": "イーソル",
+      "market_cap": 160.52,
+      "time": "15:30",
+      "title": "当社株式の上場廃止のお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504852.pdf"
+    },
+    {
+      "code": "3657",
+      "company_name": "ポールＨＤ",
+      "market_cap": 138.26,
+      "time": "17:00",
+      "title": "投資家のみなさまからのご質問について（2027年１月期 第３四半期決算発表後）",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261225503877.pdf"
+    },
+    {
+      "code": "669A",
+      "company_name": "Ｇ－Ｍ＆Ａロイヤル",
+      "market_cap": 131.12,
+      "time": "17:00",
+      "title": "第三者割当増資の結果に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261228504531.pdf"
+    },
+    {
+      "code": "669A",
+      "company_name": "Ｇ－Ｍ＆Ａロイヤル",
+      "market_cap": 131.12,
+      "time": "17:00",
+      "title": "主要株主である筆頭株主及び主要株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505006.pdf"
+    },
+    {
+      "code": "9564",
+      "company_name": "ＦＣＥ",
+      "market_cap": 127.88,
+      "time": "15:30",
+      "title": "自己株式の取得状況に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261225503927.pdf"
+    },
+    {
+      "code": "2652",
+      "company_name": "まんだらけ",
+      "market_cap": 110.28,
+      "time": "15:45",
+      "title": "2027年９月期売上高推移報告について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504894.pdf"
+    },
+    {
+      "code": "9257",
+      "company_name": "Ｇ－ＹＣＰ",
+      "market_cap": 89.84,
+      "time": "15:40",
+      "title": "当社子会社による当社ＪＤＲの取得結果及び取得終了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261225503683.pdf"
+    },
+    {
+      "code": "4884",
+      "company_name": "Ｇ－クリングル",
+      "market_cap": 76.21,
+      "time": "15:30",
+      "title": "第三者割当により発行された第19回新株予約権の行使完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505054.pdf"
+    },
+    {
+      "code": "3004",
+      "company_name": "神栄",
+      "market_cap": 73.93,
+      "time": "16:00",
+      "title": "（開示事項の変更）「投資有価証券売却益の計上見込みに関するお知らせ」にかかる売却時期変更に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261228504383.pdf"
+    },
+    {
+      "code": "3423",
+      "company_name": "エスイー",
+      "market_cap": 72.8,
+      "time": "15:40",
+      "title": "特別利益の計上見込みおよび業績予想の修正に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261222501012.pdf"
+    },
+    {
+      "code": "5010",
+      "company_name": "日精蝋",
+      "market_cap": 62.41,
+      "time": "15:30",
+      "title": "新株予約権の放棄に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261221500180.pdf"
+    },
+    {
+      "code": "2586",
+      "company_name": "Ｇ－フルッタフルッタ",
+      "market_cap": 54.58,
+      "time": "15:30",
+      "title": "（開示事項の経過）REDAS株式会社の株式取得（子会社化）完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505035.pdf"
+    },
+    {
+      "code": "3474",
+      "company_name": "Ｇ－Ｇ－ＦＡＣ",
+      "market_cap": 53.82,
+      "time": "16:30",
+      "title": "上場維持基準への適合に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504887.pdf"
+    },
+    {
+      "code": "9162",
+      "company_name": "Ｇ－ブリーチ",
+      "market_cap": 50.96,
+      "time": "15:30",
+      "title": "and beauty株式会社の株式の取得（子会社化）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505040.pdf"
+    },
+    {
+      "code": "3358",
+      "company_name": "Ｔｒａｉｌｈｅａｄ",
+      "market_cap": 30.95,
+      "time": "15:30",
+      "title": "（開示事項の経過）第三者割当による第6回新株予約権の発行に係る払込完了に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504823.pdf"
+    },
+    {
+      "code": "8166",
+      "company_name": "タカキュー",
+      "market_cap": 28.33,
+      "time": "08:30",
+      "title": "（開示事項の経過）事業の譲受け（飲食事業への参入）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504809.pdf"
+    },
+    {
+      "code": "3137",
+      "company_name": "ファンデリー",
+      "market_cap": 25.98,
+      "time": "15:30",
+      "title": "CID事業　中期経営計画（2027年度～2029年度）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230504893.pdf"
+    },
+    {
+      "code": "2687",
+      "company_name": "ＣＶＳベイ",
+      "market_cap": 22.51,
+      "time": "08:00",
+      "title": "2027年２月期月次業績（速報）に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504882.pdf"
+    },
+    {
+      "code": "7603",
+      "company_name": "ジーイエット",
+      "market_cap": 21.2,
+      "time": "12:00",
+      "title": "営業外収益及び営業外費用の計上に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505017.pdf"
+    },
+    {
+      "code": "4487",
+      "company_name": "Ｇ－スペースマーケッ",
+      "market_cap": 20.34,
+      "time": "15:30",
+      "title": "事業計画及び成長可能性に関する事項",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505018.pdf"
+    },
+    {
+      "code": "9425",
+      "company_name": "ＲｅＹｕｕＪａｐａｎ",
+      "market_cap": 17.95,
+      "time": "12:00",
+      "title": "その他の関係会社の異動並びに主要株主及び主要株主である筆頭株主の異動に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261230505008.pdf"
+    },
+    {
+      "code": "2926",
+      "company_name": "篠崎屋",
+      "market_cap": 14.58,
+      "time": "15:30",
+      "title": "上場維持基準への適合に向けた計画について",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504874.pdf"
+    },
+    {
+      "code": "1382",
+      "company_name": "ホーブ",
+      "market_cap": 8.53,
+      "time": "11:00",
+      "title": "臨時株主総会招集のための基準日設定に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261223501186.pdf"
+    },
+    {
+      "code": "664A",
+      "company_name": "Ｇ－ＴＯＫＩＵＭ",
+      "market_cap": 0,
+      "time": "08:30",
+      "title": "当社アップロードサイトへの不正アクセスによる情報漏洩に関するお知らせ",
+      "pdf_url": "https://github.com/youzer0x/tdnet-monitor/releases/download/pdf-20261230/140120261229504883.pdf"
+    }
+  ],
+  "notified": {
+    "evening": true
+  },
+  "tdnet_available": true
+}
